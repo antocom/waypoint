@@ -117,3 +117,12 @@ This is a camera-policy pass, not yet the complete Overworld driving minimap. Bu
 - This only changes the camera's preview orientation toward the next actionable route maneuver; it does not alter GPS heading, route geometry, turn instructions, vehicle position or the camera's 60° pitch.
 - Added a policy test that checks the eased GTA VI response and confirms the generic linear response remains 45° for the same sample.
 - The change is source-level only until Android runtime testing confirms that the camera feels natural through real intersections and closely spaced turns. No build or test execution is claimed.
+
+
+## GTA VI road-ahead framing
+
+- The GTA VI navigation camera now uses 50% top padding (vehicle anchor at approximately 75% of the map viewport) instead of the shared 46% (approximately 73%). This keeps the vehicle lower and allocates a little more of the visible map to the road ahead.
+- The same world-specific padding fraction is passed into turn-distance projection, so maneuver zoom calculations use the actual vehicle anchor rather than the generic world's geometry.
+- All navigation camera padding call sites pass the active world; other worlds retain the existing 46% framing.
+- The GTA VI-specific eased turn-yaw profile is explicitly selected by navigationCameraPose; other worlds continue using the original 90-degree linear profile.
+- Added a test for the world-specific framing fraction. Android visual validation remains outstanding.
