@@ -484,7 +484,7 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
             loadedStyleFile=requestedFile;styleReady=requestedEpoch
         }
     }
-    LaunchedEffect(active,styleReady,state.mode,state.navigating,state.offRoute,state.routing,mapNight) {
+    LaunchedEffect(active,styleReady,state.world,state.mode,state.navigating,state.offRoute,state.routing,mapNight) {
         if(!active || styleReady==0)return@LaunchedEffect
         val style=map?.style ?: return@LaunchedEffect
         // World-specific line patterns carry the theme; walk and active guidance
