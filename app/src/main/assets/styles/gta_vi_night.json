@@ -2130,6 +2130,93 @@
       ]
     },
     {
+      "id": "gta-vi-motorway-shoulder",
+      "type": "line",
+      "source": "openmaptiles",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "any",
+          [
+            "==",
+            [
+              "get",
+              "class"
+            ],
+            "motorway"
+          ],
+          [
+            "==",
+            [
+              "get",
+              "class"
+            ],
+            "motorway_link"
+          ],
+          [
+            "==",
+            [
+              "get",
+              "class"
+            ],
+            "trunk"
+          ],
+          [
+            "==",
+            [
+              "get",
+              "class"
+            ],
+            "trunk_link"
+          ]
+        ],
+        [
+          "any",
+          [
+            "!",
+            [
+              "has",
+              "brunnel"
+            ]
+          ],
+          [
+            "!=",
+            [
+              "get",
+              "brunnel"
+            ],
+            "tunnel"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#58605C",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          1.2,
+          10,
+          2.4,
+          14,
+          5.2,
+          18,
+          11.5
+        ],
+        "line-opacity": 0.72
+      }
+    },
+    {
       "id": "waypoint-city-labels",
       "type": "symbol",
       "source": "openmaptiles",
