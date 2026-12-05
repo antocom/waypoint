@@ -634,6 +634,49 @@
       "minzoom": 15
     },
     {
+      "id": "waypoint-buildings-3d",
+      "type": "fill-extrusion",
+      "source": "openmaptiles",
+      "source-layer": "building",
+      "minzoom": 14.5,
+      "filter": [
+        "all",
+        [
+          "has",
+          "render_height"
+        ],
+        [
+          ">",
+          [
+            "get",
+            "render_height"
+          ],
+          0
+        ]
+      ],
+      "paint": {
+        "fill-extrusion-color": "#71899F",
+        "fill-extrusion-height": [
+          "coalesce",
+          [
+            "get",
+            "render_height"
+          ],
+          8
+        ],
+        "fill-extrusion-base": [
+          "coalesce",
+          [
+            "get",
+            "render_min_height"
+          ],
+          0
+        ],
+        "fill-extrusion-opacity": 0.88,
+        "fill-extrusion-vertical-gradient": true
+      }
+    },
+    {
       "id": "waypoint-boundaries",
       "type": "line",
       "source": "openmaptiles",
