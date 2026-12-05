@@ -47,11 +47,25 @@ import org.maplibre.android.style.layers.*
 import org.maplibre.android.style.layers.PropertyFactory.*
 import java.util.Locale
 import org.maplibre.android.style.sources.GeoJsonSource
+import org.maplibre.android.style.sources.GeoJsonOptions
 import org.maplibre.geojson.*
 import org.maplibre.android.style.expressions.Expression.*
 
 /** Physical pixels, measured from the native map's edges to the uncovered viewport. */
 data class MapViewportInsets(val left:Int,val top:Int,val right:Int,val bottom:Int)
+
+/**
+ * The active route starts at the snapped vehicle position and runs forward to the destination.
+ * Fade only its first short segment so the pink line emerges smoothly from beneath the player marker.
+ * MapLibre evaluates this against distance along the GeoJSON line, not screen-space opacity.
+ */
+private fun gtaViRouteGradient(night:Boolean)=interpolate(linear(),lineProgress(),
+    stop(0f,rgba(if(night)245 else 241,if(night)158 else 138,if(night)214 else 203,0f)),
+    stop(.035f,rgba(if(night)245 else 241,if(night)158 else 138,if(night)214 else 203,.22f)),
+    stop(.12f,rgba(if(night)245 else 241,if(night)158 else 138,if(night)214 else 203,.88f)),
+    stop(.2f,rgba(if(night)245 else 241,if(night)158 else 138,if(night)214 else 203,1f)),
+    stop(1f,rgba(if(night)245 else 241,if(night)158 else 138,if(night)214 else 203,1f))
+)
 
 @Composable
 internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String?)->Unit, modifier: Modifier=Modifier,active:Boolean=true,routeInsets:MapViewportInsets?=null,onBearing:(Float)->Unit={},cameraZoomOverride:Double?=null,cameraTiltOverride:Double?=null,styleFileOverride:String?=null,cameraCenterOverride:Coordinate?=null,onAwayFromUser:(Boolean)->Unit={},onSelectRoute:(Int)->Unit={},showScaleBar:Boolean=false,scaleBarInsets:MapViewportInsets?=null,nearbyPlaces:List<NearbyPlace> = emptyList(),onVisibleMapArea:(OfflineMapArea?)->Unit={},onBrowseMapCamera:(Coordinate,Double)->Unit={_,_->},onNearbyPlaceClick:(NearbyPlace)->Unit={place->onPin(place.asWaypointPlace())}) {
@@ -435,10 +449,10 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
                 all(socialPoi,lte(poiRank,step(zoom(),literal(80),stop(17.5,literal(160)),stop(18.6,literal(999))))),readablePoiScale))
             style.addLayer(poiLayer("waypoint-essential-places",13.2f,
                 all(essentialPoi,lte(poiRank,step(zoom(),literal(2),stop(14.5,literal(12)),stop(16f,literal(36)),stop(17.5,literal(100)),stop(18.6,literal(999))))),readablePoiScale))
-            style.addSource(GeoJsonSource("route",FeatureCollection.fromFeatures(emptyArray<Feature>())))
+            style.addSource(GeoJsonSource("route",FeatureCollection.fromFeatures(emptyArray<Feature>()),GeoJsonOptions().withLineMetrics(true)))
             val gtaRouteBoost=if(currentState.world==World.GTA_VI && currentState.navigating)2.0f else 0f
             style.addRouteLayerBelowBuildings(LineLayer("route-casing","route").withProperties(lineColor(currentState.world.routeCasingColor(mapNight)),lineWidth(routeWidthAtZoom(art.routeWidth,4f+gtaRouteBoost)),lineDasharray(currentState.world.routeLineDash(currentState.mode,currentState.navigating)),lineJoin(Property.LINE_JOIN_ROUND),lineCap(Property.LINE_CAP_ROUND)))
-            style.addRouteLayerBelowBuildings(LineLayer("route-line","route").withProperties(lineColor(currentState.world.routeColor),lineWidth(routeWidthAtZoom(art.routeWidth,gtaRouteBoost)),lineDasharray(currentState.world.routeLineDash(currentState.mode,currentState.navigating)),lineJoin(Property.LINE_JOIN_ROUND),lineCap(Property.LINE_CAP_ROUND)))
+            style.addRouteLayerBelowBuildings(LineLayer("route-line","route").withProperties(if(currentState.world==World.GTA_VI && currentState.navigating)lineGradient(gtaViRouteGradient(mapNight)) else lineColor(currentState.world.routeColor),lineWidth(routeWidthAtZoom(art.routeWidth,gtaRouteBoost)),lineDasharray(currentState.world.routeLineDash(currentState.mode,currentState.navigating)),lineJoin(Property.LINE_JOIN_ROUND),lineCap(Property.LINE_CAP_ROUND)))
             // Other ways to the same place: quieter lines under the chosen route, tap one to take it.
             style.addSource(GeoJsonSource("route-alt",FeatureCollection.fromFeatures(emptyArray<Feature>())))
             style.addLayerBelow(LineLayer("route-alt-casing","route-alt").withProperties(lineColor(currentState.world.routeCasingColor(mapNight)),lineWidth(routeWidthAtZoom(art.routeWidth,3f)),lineOpacity(.85f),lineJoin(Property.LINE_JOIN_ROUND),lineCap(Property.LINE_CAP_ROUND)),"route-casing")
@@ -471,7 +485,7 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
         val routeColor=if(state.world==World.SAINTS && state.navigating)"#86D955" else state.world.routeColor
         val routeDash=state.world.routeLineDash(state.mode,state.navigating)
         val gtaRouteBoost=if(state.world==World.GTA_VI && state.navigating)2.0f else 0f
-        style.getLayerAs<LineLayer>("route-line")?.setProperties(lineColor(routeColor),lineWidth(routeWidthAtZoom(state.world.mapArt().routeWidth,gtaRouteBoost)),lineOpacity(if(state.offRoute || state.routing && state.navigating).45f else 1f),lineDasharray(routeDash))
+        style.getLayerAs<LineLayer>("route-line")?.setProperties(if(state.world==World.GTA_VI && state.navigating)lineGradient(gtaViRouteGradient(mapNight)) else lineColor(routeColor),lineWidth(routeWidthAtZoom(state.world.mapArt().routeWidth,gtaRouteBoost)),lineOpacity(if(state.offRoute || state.routing && state.navigating).45f else 1f),lineDasharray(routeDash))
         style.getLayerAs<LineLayer>("route-casing")?.setProperties(lineColor(state.world.routeCasingColor(mapNight)),lineWidth(routeWidthAtZoom(state.world.mapArt().routeWidth,4f+gtaRouteBoost)),lineDasharray(routeDash),lineOpacity(if(dotted)0f else 1f))
     }
     LaunchedEffect(active,styleReady,state.routeOptions,state.driveAlternatives,state.route,state.navigating) {
