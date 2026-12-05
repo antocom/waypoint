@@ -23,7 +23,7 @@ class NavigationCameraPolicyTest {
         )
         assertEquals(GTA_VI_NAV_ZOOM, stopped.zoom, 0.001)
         assertEquals(GTA_VI_NAV_FAST_ZOOM, fast.zoom, 0.001)
-        assertTrue("GTA VI stays closer than the generic camera at speed", fast.zoom > NAV_FAST_ZOOM)
+        assertTrue("GTA VI stays closer than the generic camera at speed", fast.zoom > navigationSpeedZoom(30.0))
         assertEquals(GTA_VI_DRIVE_TILT, fast.tilt, 0.001)
         assertEquals(15.0, navigationZoomForTurn(18.7, 14.7, 15.0), 0.001)
     }
