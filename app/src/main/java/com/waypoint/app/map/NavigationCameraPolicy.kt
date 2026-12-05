@@ -32,7 +32,7 @@ internal fun navigationSpeedZoom(speedMetersPerSecond: Double): Double {
 
 /** Navigation zoom can change with speed and turns; keep the requested pitch steady between fixes. */
 internal fun navigationTilt(wantedTilt: Double = DRIVE_TILT): Double =
-    if (!wantedTilt.isFinite()) 0.0 else wantedTilt.coerceIn(0.0, DRIVE_TILT)
+    if (!wantedTilt.isFinite()) 0.0 else wantedTilt.coerceIn(0.0, maxOf(DRIVE_TILT, GTA_VI_DRIVE_TILT))
 
 /**
  * Zoom level that brings a maneuver to just below the turn card. Distances are projected through
