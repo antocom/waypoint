@@ -14,6 +14,7 @@ fun artworkFor(world: World): Int = when (world) {
     World.HEAT -> R.drawable.art_heat
     World.RIVIA -> R.drawable.art_rivia
     World.VICE_COAST -> R.drawable.art_vice_coast
+    World.GTA_VI -> R.drawable.preview_vice_coast
     World.LIBERTY -> R.drawable.art_liberty
     World.CTOS -> R.drawable.art_ctos
     World.HYRULE -> R.drawable.art_hyrule
