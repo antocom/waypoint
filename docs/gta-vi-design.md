@@ -66,7 +66,14 @@ A locally sideloaded APK may work on the phone but is not, by itself, proof that
 - Wired the world into the map-key vocabulary, spoken guidance, world picker artwork and search aliases.
 - Added the new style to the repository's style-count validation (39 day styles).
 
-Temporary asset reuse: the GTA VI POI atlas is currently based on the Vice Coast atlas, and the map material / player-marker PNGs are also reused from Vice Coast so every runtime asset path exists. These are scaffolding, not final GTA VI art. The catalogue preview raster is also still the Vice Coast preview; the new original skyline artwork is used in the world artwork gallery.
+Original runtime artwork pass:
+- GTA VI no longer loads the copied Vice Coast map-material, destination-marker, or POI-atlas PNGs. Those six placeholder files have been removed from the GTA VI asset paths.
+- The GTA VI map material is now generated locally as a subtle cool-silver daytime / deep-teal nighttime grain tile; no downloaded or proprietary texture is used.
+- The player marker is an original silver directional wedge with violet detailing. Destination markers use a separate plum/pink ring treatment with day/night contrast.
+- POI icons are drawn as original silver/graphite circular glyphs with violet accents. GTA VI bypasses the shared POI atlas, so the Vice Coast icon sheet cannot leak into this world.
+- The original skyline artwork remains the picker/gallery illustration. The catalogue's old Vice Coast preview raster is still a separate outstanding asset and has not been represented as replaced.
+
+These graphics are authored in the app's Android Canvas renderer, keeping them crisp at device density and avoiding extra binary asset dependencies. Visual validation on an Android device is still required.
 
 Validation completed so far: both style JSON files parse; day/night layer structure matches; layer IDs are unique; all layer source references resolve; the 3D extrusion and motorway layers are present; all required GTA VI asset paths exist. GitHub Actions has not produced a workflow run for this fork branch, so Android compilation and the full test suite are not yet verified.
 
