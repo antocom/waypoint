@@ -20,6 +20,12 @@ class MapCameraTiltTest {
         assertEquals(48.0,mapCameraTilt(World.SAN_ANDREAS,false,previewTilt=48.0),0.001)
     }
 
+    @Test fun gtaViPlacesTheVehicleSlightlyLowerForMoreRoadAhead() {
+        assertEquals(0.46,driveTopPaddingFraction(World.SAN_ANDREAS),0.001)
+        assertEquals(0.50,driveTopPaddingFraction(World.GTA_VI),0.001)
+        assertTrue(driveTopPaddingFraction(World.GTA_VI)>driveTopPaddingFraction(World.SAN_ANDREAS))
+    }
+
     @Test fun routeGrammarFollowsTheWorldAndTravelMode() {
         assertEquals(RouteGrammar.SOLID,World.NIGHT_CITY.routeGrammar(TravelMode.CAR,navigating=true))
         assertEquals(RouteGrammar.DOTS,World.NIGHT_CITY.routeGrammar(TravelMode.WALK,navigating=true))
