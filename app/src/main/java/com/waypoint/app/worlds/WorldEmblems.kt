@@ -14,6 +14,7 @@ fun worldEmblemFor(world: World): Int = when (world) {
     World.HEAT -> R.drawable.world_emblem_heat
     World.RIVIA -> R.drawable.world_emblem_rivia
     World.VICE_COAST -> R.drawable.world_emblem_vice_coast
+    World.GTA_VI -> R.drawable.world_emblem_gta_vi
     World.LIBERTY -> R.drawable.world_emblem_liberty
     World.CTOS -> R.drawable.world_emblem_ctos
     World.HYRULE -> R.drawable.world_emblem_hyrule
