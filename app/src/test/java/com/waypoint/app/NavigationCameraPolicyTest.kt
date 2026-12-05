@@ -55,6 +55,21 @@ class NavigationCameraPolicyTest {
         assertEquals(315.0, navigationBearingTowardTurn(0.0, -90.0, 17.0, 16.5), 0.001)
     }
 
+    @Test fun gtaViTurnAnticipationUsesAGentlerSmoothedYaw() {
+        val standard = navigationBearingTowardTurn(0.0, 90.0, 17.0, 16.5)
+        val gta = navigationBearingTowardTurn(
+            0.0, 90.0, 17.0, 16.5,
+            yawCapDegrees = 65.0, blendLevels = 1.35, smoothBlend = true,
+        )
+        assertEquals(45.0, standard, 0.001)
+        assertTrue("GTA VI should anticipate without swinging as far as the generic camera", gta in 0.0..45.0)
+        assertTrue("GTA VI yaw should be eased rather than linearly blended", gta < 25.0)
+        assertEquals(0.0, navigationBearingTowardTurn(
+            0.0, 90.0, 17.0, 17.2,
+            yawCapDegrees = 65.0, blendLevels = 1.35, smoothBlend = true,
+        ), 0.001)
+    }
+
     @Test fun cameraPoseCanFollowTheSmoothedHeadingBetweenLocationUpdates() {
         val pose = navigationCameraPose(NavState(navigating = true), 0f, 2400, 3.0, 450.0, 55.0, 31f)
         assertEquals(31.0, pose.bearing, 0.001)
