@@ -594,7 +594,7 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
                     else -> m.cameraPosition.bearing
                 }
                 val camera=CameraPosition.Builder(m.cameraPosition).target(cameraTarget).bearing(cameraBearing)
-                if(followsPosition)camera.padding(drivePadding(m,currentState.navigating))
+                if(followsPosition)camera.padding(drivePadding(m,currentState.navigating,currentState.world))
                 var settling=false
                 if(followsPosition && currentState.navigating && navZoomTilt[0].isFinite() && navZoomTilt[1].isFinite()) {
                     val dt=if(navZoomTilt[2]>0.0)(now-navZoomTilt[2]).coerceIn(1.0,100.0) else 16.0
@@ -627,7 +627,7 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
     LaunchedEffect(active,styleReady,state.navigating) {
         if(!active || styleReady==0)return@LaunchedEffect
         val m=map ?: return@LaunchedEffect
-        val camera=CameraUpdateFactory.newCameraPosition(CameraPosition.Builder(m.cameraPosition).padding(drivePadding(m,state.navigating)).build())
+        val camera=CameraUpdateFactory.newCameraPosition(CameraPosition.Builder(m.cameraPosition).padding(drivePadding(m,state.navigating,state.world)).build())
         if(state.navigating)m.easeCamera(camera,600) else m.moveCamera(camera)
     }
     LaunchedEffect(active,styleReady,state.fix,displayPosition,routeBearing,state.bearing,state.headingReliable,state.headingSource,state.navigating,state.keepMapNorthUp,state.tilted,state.selected,state.progress,state.route,state.speed,state.routing,state.offRoute,scaleBarInsets,followTick) {
@@ -659,7 +659,7 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
             kotlin.math.abs(m.cameraPosition.tilt-desiredTilt)>1.0 || zoomChanged || bearingChanged)) {
             cameraMemory.fix=displayPosition;cameraMemory.zoom=desiredCameraZoom
             focusCameraHoldUntil[0]=SystemClock.elapsedRealtime()+500L
-            m.easeCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder(m.cameraPosition).padding(drivePadding(m,state.navigating)).target(displayPosition.latLng())
+            m.easeCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder(m.cameraPosition).padding(drivePadding(m,state.navigating,state.world)).target(displayPosition.latLng())
                 .zoom(desiredCameraZoom).bearing(if(state.navigating)desiredBearing else m.cameraPosition.bearing)
                 .tilt(desiredTilt).build()),500)
         }
@@ -716,7 +716,7 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
             val bearing=pose?.bearing ?: mapCameraBearing(state,m.cameraPosition.bearing.toFloat()).toDouble()
             cameraMemory.zoom=zoom
             m.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder()
-                .padding(drivePadding(m,state.navigating)).target(fix.latLng()).zoom(zoom)
+                .padding(drivePadding(m,state.navigating,state.world)).target(fix.latLng()).zoom(zoom)
                 .bearing(bearing)
                 .tilt(tilt)
                 .build()),700)
@@ -736,7 +736,7 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
                 val wantedTilt=mapCameraTilt(state.world,state.tilted,state.navigating,cameraTiltOverride)
                 val tilt=pose?.tilt ?: wantedTilt
                 cameraMemory.zoom=zoom
-                m.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().padding(drivePadding(m,state.navigating)).target(center.latLng()).zoom(zoom).bearing(bearing).tilt(tilt).build()),700)
+                m.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().padding(drivePadding(m,state.navigating,state.world)).target(center.latLng()).zoom(zoom).bearing(bearing).tilt(tilt).build()),700)
             }
             else m.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target((cameraCenterOverride ?: PreviewCenter).latLng()).zoom(cameraZoomOverride ?: state.world.mapArt().zoom).bearing(0.0).tilt(mapCameraTilt(state.world,state.tilted,state.navigating,cameraTiltOverride)).build()))
         }
