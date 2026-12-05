@@ -25,6 +25,7 @@ internal object WorldLegendProfiles {
         World.HEAT to WorldLegendProfile("NIGHT DISPATCH", mapOf("restaurant" to "Late-night diner", "pub" to "Night bar", "lodging" to "Hotel", "fuel" to "Fuel stop", "police" to "Station", "train_station" to "Rail stop")),
         World.RIVIA to WorldLegendProfile("TRAVELER’S LEDGER", mapOf("restaurant" to "Inn kitchen", "pub" to "Alehouse", "lodging" to "Inn", "fuel" to "Supply stop", "police" to "Guard post", "train_station" to "Travel hub")),
         World.VICE_COAST to WorldLegendProfile("COASTAL DIRECTORY", mapOf("restaurant" to "Seafood / diner", "pub" to "Nightclub", "lodging" to "Beach hotel", "fuel" to "Fuel stop", "police" to "Police station", "train_station" to "Transit stop")),
+        World.GTA_VI to WorldLegendProfile("LEONIDA FIELD DIRECTORY", mapOf("restaurant" to "Diner / seafood", "pub" to "Beach club", "lodging" to "Coastal hotel", "fuel" to "Gas station", "police" to "Police department", "train_station" to "Transit hub")),
         World.LIBERTY to WorldLegendProfile("CITY GRID", mapOf("restaurant" to "Deli / diner", "pub" to "Bar", "lodging" to "Hotel", "fuel" to "Garage / fuel", "police" to "Precinct", "train_station" to "Subway / rail")),
         World.CTOS to WorldLegendProfile("CONNECTED DIRECTORY", mapOf("restaurant" to "Food node", "pub" to "Social node", "lodging" to "Stay node", "fuel" to "Charge node", "police" to "Security node", "train_station" to "Transit node")),
         World.HYRULE to WorldLegendProfile("SHEIKAH INDEX", mapOf("restaurant" to "Rations", "pub" to "Inn", "lodging" to "Stable / inn", "fuel" to "Supply stop", "police" to "Guard post", "train_station" to "Travel hub")),
@@ -66,6 +67,7 @@ internal object WorldLegendProfiles {
         World.HEAT to listOf("utility", "social", "essential", "discovery", "community", "support", "other"),
         World.RIVIA to listOf("discovery", "community", "essential", "support", "utility", "social", "other"),
         World.VICE_COAST to listOf("social", "discovery", "utility", "essential", "community", "support", "other"),
+        World.GTA_VI to listOf("discovery", "utility", "social", "community", "essential", "support", "other"),
         World.LIBERTY to listOf("community", "utility", "essential", "discovery", "support", "social", "other"),
         World.CTOS to listOf("utility", "community", "discovery", "essential", "social", "support", "other"),
         World.HYRULE to listOf("discovery", "utility", "essential", "community", "support", "social", "other"),
@@ -98,7 +100,7 @@ internal object WorldLegendProfiles {
     )
 
     private val layouts = buildMap {
-        putAll(setOf(World.LOS_SANTOS, World.SAN_ANDREAS, World.VICE_COAST, World.LIBERTY,
+        putAll(setOf(World.LOS_SANTOS, World.SAN_ANDREAS, World.VICE_COAST, World.GTA_VI, World.LIBERTY,
             World.CTOS, World.SPIDER, World.SAINTS, World.MAFIA, World.NIGHT_CITY,
             World.HEAT, World.HORIZON).associateWith { WorldLegendLayout.GRID })
         putAll(setOf(World.OLD_WEST, World.RIVIA, World.HYRULE, World.SKYRIM,
@@ -128,6 +130,7 @@ internal object WorldLegendProfiles {
         World.HEAT to groupTitles("SCENIC / SHOPS", "CITY / TRANSIT", "PIT STOPS", "ROAD SUPPORT", "GARAGES / FUEL", "MEETUPS", "OTHER STOPS"),
         World.RIVIA to groupTitles("TRAVELER LANDMARKS", "TOWNS / TRANSIT", "TRAVELER NEEDS", "TRAIL SUPPORT", "ROAD SERVICES", "TAVERNS", "OTHER PLACES"),
         World.VICE_COAST to groupTitles("COASTAL PLACES", "CITY / TRANSIT", "ESSENTIAL STOPS", "ROAD SUPPORT", "PARK / FUEL", "NIGHT SCENE", "OTHER PLACES"),
+        World.GTA_VI to groupTitles("LEONIDA LANDMARKS", "COUNTY / TRANSIT", "EVERYDAY STOPS", "ROAD SERVICES", "GAS / PARKING", "COASTAL NIGHTLIFE", "OTHER LOCATIONS"),
         World.LIBERTY to groupTitles("BOROUGH POINTS", "CIVIC / TRANSIT", "CITY ESSENTIALS", "REPAIR / SERVICES", "PARK / FUEL", "NIGHTLIFE", "OTHER PLACES"),
         World.CTOS to groupTitles("CONNECTED PLACES", "PUBLIC NETWORK", "ESSENTIAL NODES", "DEVICE SUPPORT", "CHARGING / PARKING", "SOCIAL NODES", "OTHER MAP NODES"),
         World.HYRULE to groupTitles("LANDMARKS / MARKETS", "VILLAGE / TRANSIT", "REST / CARE", "TRAVEL SUPPORT", "ROUTE SERVICES", "INNS / GATHERING", "OTHER PLACES"),
@@ -169,6 +172,7 @@ internal object WorldLegendProfiles {
         World.HEAT to MapLegendNavigationLabels("RACE LINE", "VEHICLE FIX", "PINNED STOP"),
         World.RIVIA to MapLegendNavigationLabels("TRAVEL LINE", "TRAVELER BEARING", "MARKED STOP"),
         World.VICE_COAST to MapLegendNavigationLabels("COAST ROUTE", "VEHICLE FIX", "PINNED STOP"),
+        World.GTA_VI to MapLegendNavigationLabels("PINK GPS TRACE", "PLAYER MARKER", "DESTINATION PIN"),
         World.LIBERTY to MapLegendNavigationLabels("ROUTE LINE", "PLAYER POSITION", "SELECTED DESTINATION"),
         World.CTOS to MapLegendNavigationLabels("ROUTE PATH", "LIVE POSITION", "TARGET PLACE"),
         World.HYRULE to MapLegendNavigationLabels("TRAVEL PATH", "TRAVELER POSITION", "DESTINATION PIN"),
