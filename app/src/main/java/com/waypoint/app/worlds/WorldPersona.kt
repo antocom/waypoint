@@ -64,7 +64,7 @@ internal fun World.persona(): Persona = when (this) {
     World.AINCRAD, World.RETRO_QUEST -> FANTASY
     World.NIGHT_CITY, World.CTOS, World.SPIDER -> NEON
     World.GREEN_TERMINAL, World.DOS_ATLAS, World.DEFCON, World.STARFIELD, World.NIER, World.HOME_CONSOLE -> TERMINAL
-    World.LOS_SANTOS, World.SAN_ANDREAS, World.VICE_COAST, World.LIBERTY, World.SAINTS, World.MAFIA -> STREET
+    World.LOS_SANTOS, World.SAN_ANDREAS, World.VICE_COAST, World.GTA_VI, World.LIBERTY, World.SAINTS, World.MAFIA -> STREET
     World.HEAT, World.HORIZON -> RACING
     World.DIVISION, World.COUNTER_STRIKE, World.FIELD_OPS, World.FAR_CRY, World.STALKER -> TACTICAL
     World.HORIZON_WILDS, World.BRIDGES, World.JUST_CAUSE -> EXPLORER
