@@ -21,6 +21,8 @@ private const val NAV_TURN_ZOOM_FLOOR = 14.5
 private const val NAV_TURN_MARGIN_DP = 72.0
 private const val NAV_TURN_YAW_CAP_DEGREES = 90.0
 private const val NAV_TURN_YAW_BLEND_LEVELS = 1.0
+private const val GTA_VI_TURN_YAW_CAP_DEGREES = 65.0
+private const val GTA_VI_TURN_YAW_BLEND_LEVELS = 1.35
 private const val NAV_WORLD_PIXELS_AT_ZOOM_ZERO = 512.0
 private const val NAV_EARTH_CIRCUMFERENCE_METERS = 40_075_016.686
 private const val NAV_CAMERA_FOV_RADIANS = 0.6435011087932844 // 36.87 degrees
@@ -87,12 +89,17 @@ internal fun navigationBearingTowardTurn(
     turnDegrees: Double,
     speedZoom: Double,
     turnZoom: Double,
+    yawCapDegrees: Double = NAV_TURN_YAW_CAP_DEGREES,
+    blendLevels: Double = NAV_TURN_YAW_BLEND_LEVELS,
+    smoothBlend: Boolean = false,
 ): Double {
     if (!headingDegrees.isFinite() || !turnDegrees.isFinite() || !turnZoom.isFinite())
         return wrappedBearing(headingDegrees)
     val difference = ((turnDegrees - headingDegrees + 540.0) % 360.0) - 180.0
-    val weight = ((speedZoom - turnZoom) / NAV_TURN_YAW_BLEND_LEVELS).coerceIn(0.0, 1.0)
-    return wrappedBearing(headingDegrees + difference.coerceIn(-NAV_TURN_YAW_CAP_DEGREES, NAV_TURN_YAW_CAP_DEGREES) * weight)
+    val linearWeight = ((speedZoom - turnZoom) / blendLevels.coerceAtLeast(1e-6)).coerceIn(0.0, 1.0)
+    // Smoothstep avoids a visible change in camera angular velocity at the start/end of anticipation.
+    val weight = if (smoothBlend) linearWeight * linearWeight * (3.0 - 2.0 * linearWeight) else linearWeight
+    return wrappedBearing(headingDegrees + difference.coerceIn(-yawCapDegrees, yawCapDegrees) * weight)
 }
 
 /** Build a stable follow pose from the active route and measured navigation viewport. */
