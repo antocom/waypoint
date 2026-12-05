@@ -1,6 +1,7 @@
 name: Android
 
 on:
+  workflow_dispatch:
   push:
     branches: [dev, main, gta-vi-design]
     # A.T.L.A.S. and static website edits do not change the Android package.
