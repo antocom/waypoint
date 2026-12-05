@@ -1,0 +1,59 @@
+# GTA VI-inspired world — design and implementation brief
+
+This fork adds a separate `GTA_VI` world. Existing worlds, especially `VICE_COAST`, remain unchanged.
+
+## Reference direction
+
+Overworld is the visual moodboard for the complete experience, not only the map palette: pause map, driving minimap, labels, typography, controls, panels, icons, route treatment and Android Auto surfaces should read as one coherent system. Use the user's supplied minimap references and gameplay video as additional visual evidence; do not ask for more uploads.
+
+Create original artwork and UI assets. Reproduce the visual language, not Rockstar logos, proprietary artwork, or trademarked map assets.
+
+## Cartography
+
+### Day / pause map
+- Muted cool-grey land and pale lilac-grey streets.
+- Blue-steel building extrusions with restrained soft shadow.
+- Cyan water, deepening offshore where the available style data supports it.
+- Dark green parks and woodland.
+- Preserve real OSM geometry, labels, GPS position and route data.
+- Keep road hierarchy legible; use a subdued khaki/grey treatment for major roads.
+
+### Driving minimap
+- Close, strongly tilted navigation camera, with heading-following behavior.
+- Real 3D building extrusions, not a 2D map merely rotated or skewed.
+- Keep overpasses visually distinct where the vector source exposes bridge/brunnel metadata.
+- Pink route with casing and a forward fade/gradient where the renderer can support it.
+- Keep the vehicle/player marker central and legible; minimap framing must not compromise turn visibility.
+
+### Night
+- Deep teal terrain, indigo water, slate buildings and subdued road surfaces.
+- Preserve route and navigation contrast; avoid simply applying a generic dark overlay.
+
+## Interface system
+
+- Typography: Inter for functional text and Barlow Condensed for condensed headings/readouts. Use redistributable font files already present in the repository where possible; do not add commercial fonts.
+- Surfaces: brushed-silver / cool graphite panels with restrained violet accents.
+- Controls: circular primary map controls, consistent with the Overworld reference; clear touch targets and accessible labels remain mandatory.
+- Search, nearby, saved, settings, route preview and map controls must share the same visual grammar.
+- Navigation cards and turn indicators use the same silver/graphite/violet/pink tokens, including Android Auto where supported.
+- Controls should be transient over the map where the existing interaction model allows it.
+
+## Engineering boundaries
+
+- Implement as a new world and new day/night style assets; do not mutate `vice_coast.json` or existing world styles.
+- Keep the existing MapLibre vector source and real geographic data. No fabricated city geometry or simulated navigation values.
+- Use existing building extrusion and bridge metadata support; verify actual source-layer/property names before relying on them.
+- Audit every exhaustive `World` mapping (palette, map art, typography, atlas dispatch, search/inspiration, resources and tests) before adding the enum value.
+- Add regression coverage for world registration, style resolution, camera tilt and HUD palette.
+- Build and run the repository's existing tests/lint before calling a milestone complete.
+
+## Android Auto release constraint
+
+A locally sideloaded APK may work on the phone but is not, by itself, proof that Android Auto will expose the app on a real head unit. Verify the project's current trusted-distribution requirements before promising in-car availability. The implementation and local/DHU testing should remain useful without any paid service or account; do not introduce paid APIs, subscriptions or developer fees.
+
+## Delivery sequence
+
+1. Add the isolated world model, day/night cartography and visual tokens.
+2. Add the phone pause-map and driving HUD composition.
+3. Wire Android Auto cards and controls to the same world tokens.
+4. Add tests, build verification and a free distribution feasibility check.
