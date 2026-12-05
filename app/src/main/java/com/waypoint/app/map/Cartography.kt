@@ -123,7 +123,7 @@ internal fun drivePadding(map:org.maplibre.android.maps.MapLibreMap,navigating:B
     doubleArrayOf(0.0,if(navigating)map.height*DRIVE_TOP_PADDING_FRACTION else 0.0,0.0,0.0)
 internal const val DRIVE_TOP_PADDING_FRACTION=0.46
 internal const val DRIVE_TILT=55.0
-internal const val GTA_VI_DRIVE_TILT=68.0
+internal const val GTA_VI_DRIVE_TILT=60.0
 internal fun mapCameraTilt(world:World,enabled:Boolean,navigating:Boolean=false,previewTilt:Double?=null):Double =
     previewTilt ?: if(!enabled) 0.0 else if(navigating) {
         if(world==World.GTA_VI) GTA_VI_DRIVE_TILT else DRIVE_TILT
