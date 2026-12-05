@@ -69,3 +69,13 @@ A locally sideloaded APK may work on the phone but is not, by itself, proof that
 Temporary asset reuse: the GTA VI POI atlas is currently based on the Vice Coast atlas, and the map material / player-marker PNGs are also reused from Vice Coast so every runtime asset path exists. These are scaffolding, not final GTA VI art. The catalogue preview raster is also still the Vice Coast preview; the new original skyline artwork is used in the world artwork gallery.
 
 Validation completed so far: both style JSON files parse; day/night layer structure matches; layer IDs are unique; all layer source references resolve; the 3D extrusion and motorway layers are present; all required GTA VI asset paths exist. GitHub Actions has not produced a workflow run for this fork branch, so Android compilation and the full test suite are not yet verified.
+
+
+## Implementation status — driving camera pass
+
+- Added an explicit GTA VI cartography profile: close-in zoom, silver player-marker treatment and a 52° tilted overview when the 3D toggle is enabled.
+- GTA VI driving navigation now requests a 60° pitch, the maximum supported by the current MapLibre Native Android API. Other worlds retain the existing 55° driving pitch.
+- The navigation pitch clamp now permits the GTA VI-specific value without changing the default pitch used by other worlds.
+- Added regression assertions for the GTA VI overview and driving angles, including the MapLibre 60° ceiling.
+
+This is a camera-policy pass, not yet the complete Overworld driving minimap. Building/bridge rendering, route fade, and the final world-specific marker/POI textures still need visual validation on-device. The repository test suite and Android build have not yet been run in this environment.
