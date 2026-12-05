@@ -27,8 +27,8 @@ function structure(style) {
 }
 
 const dayFiles = files.filter(file => !file.endsWith('_night.json') && !file.startsWith('division_holo'));
-if (dayFiles.length !== 38) {
-  console.error(`Expected 38 world day styles; found ${dayFiles.length}`);
+if (dayFiles.length !== 39) {
+  console.error(`Expected 39 world day styles; found ${dayFiles.length}`);
   total += 1;
 }
 const signatures = new Set();
@@ -49,8 +49,8 @@ for (const file of dayFiles) {
     total += 1;
   }
 }
-if (signatures.size !== 38) {
-  console.error(`Expected 38 structurally distinct world styles; found ${signatures.size}`);
+if (signatures.size !== 39) {
+  console.error(`Expected 39 structurally distinct world styles; found ${signatures.size}`);
   total += 1;
 }
 
