@@ -13,6 +13,9 @@ import kotlin.math.tan
 internal data class NavigationCameraPose(val zoom: Double, val tilt: Double, val bearing: Double)
 
 private const val NAV_FAST_ZOOM = 16.2
+internal const val GTA_VI_NAV_ZOOM = 18.7
+internal const val GTA_VI_NAV_FAST_ZOOM = 17.3
+private const val GTA_VI_NAV_TURN_ZOOM_FLOOR = 15.0
 private const val NAV_SPEED_LIMIT_MPS = 30.0
 private const val NAV_TURN_ZOOM_FLOOR = 14.5
 private const val NAV_TURN_MARGIN_DP = 72.0
@@ -24,10 +27,14 @@ private const val NAV_CAMERA_FOV_RADIANS = 0.6435011087932844 // 36.87 degrees
 private val NON_ACTIONABLE_CAMERA_STEPS = setOf("depart", "continue", "new name")
 
 /** Pull back gently with speed while keeping the road closer in the car viewport. */
-internal fun navigationSpeedZoom(speedMetersPerSecond: Double): Double {
-    if (!speedMetersPerSecond.isFinite()) return NAV_ZOOM
+internal fun navigationSpeedZoom(
+    speedMetersPerSecond: Double,
+    baseZoom: Double = NAV_ZOOM,
+    fastZoom: Double = NAV_FAST_ZOOM,
+): Double {
+    if (!speedMetersPerSecond.isFinite()) return baseZoom
     val fraction = (speedMetersPerSecond / NAV_SPEED_LIMIT_MPS).coerceIn(0.0, 1.0)
-    return NAV_ZOOM + (NAV_FAST_ZOOM - NAV_ZOOM) * fraction
+    return baseZoom + (fastZoom - baseZoom) * fraction
 }
 
 /** Navigation zoom can change with speed and turns; keep the requested pitch steady between fixes. */
@@ -68,8 +75,11 @@ internal fun navigationTurnZoom(
 }
 
 /** Apply a floor and let the speed zoom win again close to the maneuver. */
-internal fun navigationZoomForTurn(speedZoom: Double, turnZoom: Double): Double =
-    if (!turnZoom.isFinite()) speedZoom else min(speedZoom, max(turnZoom, NAV_TURN_ZOOM_FLOOR))
+internal fun navigationZoomForTurn(
+    speedZoom: Double,
+    turnZoom: Double,
+    floor: Double = NAV_TURN_ZOOM_FLOOR,
+): Double = if (!turnZoom.isFinite()) speedZoom else min(speedZoom, max(turnZoom, floor))
 
 /** The distant turn can gently pull the heading toward its road; that yaw fades before arrival. */
 internal fun navigationBearingTowardTurn(
@@ -105,7 +115,12 @@ internal fun navigationCameraPose(
         return NavigationCameraPose(zoom, navigationTilt(wantedTilt), baseBearing)
     }
 
-    val speedZoom = navigationSpeedZoom(state.speed.toDouble())
+    val gtaVi = state.world == World.GTA_VI
+    val speedZoom = if (gtaVi) {
+        navigationSpeedZoom(state.speed.toDouble(), GTA_VI_NAV_ZOOM, GTA_VI_NAV_FAST_ZOOM)
+    } else {
+        navigationSpeedZoom(state.speed.toDouble())
+    }
     val turn = if (!state.keepMapNorthUp && !state.routing && !state.offRoute) {
         nextCameraManeuver(state.route, state.progress?.nextStep ?: 0)
     } else null
@@ -117,7 +132,10 @@ internal fun navigationCameraPose(
             wantedTilt = wantedTilt,
         )
     } else Double.NaN
-    val zoom = navigationZoomForTurn(speedZoom, rawTurnZoom)
+    val zoom = navigationZoomForTurn(
+        speedZoom, rawTurnZoom,
+        if (gtaVi) GTA_VI_NAV_TURN_ZOOM_FLOOR else NAV_TURN_ZOOM_FLOOR,
+    )
     val bearing = if (turn != null && origin != null && rawTurnZoom.isFinite()) {
         navigationBearingTowardTurn(
             baseBearing, bearingBetween(origin, turn.point).toDouble(), speedZoom, rawTurnZoom,
