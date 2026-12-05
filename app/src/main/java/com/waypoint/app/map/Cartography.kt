@@ -66,6 +66,7 @@ fun World.mapArt()=when(this) {
     World.HEAT->MapArt(0.0,15.8,4.5f,.65f,MarkerArt.RACING,PlayerArt.ARROW,true)
     World.RIVIA->MapArt(0.0,15.6,3f,.58f,MarkerArt.GOLD,PlayerArt.COMPASS,false)
     World.VICE_COAST->MapArt(0.0,16.0,5f,.7f,MarkerArt.SILHOUETTE,PlayerArt.ROUNDEL,true)
+    World.GTA_VI->MapArt(52.0,16.1,5.2f,.72f,MarkerArt.SILVER,PlayerArt.WEDGE,true)
     World.LIBERTY->MapArt(0.0,16.1,4.5f,.6f,MarkerArt.SILHOUETTE,PlayerArt.SQUARE,true)
     World.CTOS->MapArt(0.0,16.0,4f,.62f,MarkerArt.PASTEL,PlayerArt.RING,false)
     World.HYRULE->MapArt(0.0,15.7,2.5f,.55f,MarkerArt.SHEIKAH,PlayerArt.COMPASS,true)
@@ -122,8 +123,11 @@ internal fun drivePadding(map:org.maplibre.android.maps.MapLibreMap,navigating:B
     doubleArrayOf(0.0,if(navigating)map.height*DRIVE_TOP_PADDING_FRACTION else 0.0,0.0,0.0)
 internal const val DRIVE_TOP_PADDING_FRACTION=0.46
 internal const val DRIVE_TILT=55.0
+internal const val GTA_VI_DRIVE_TILT=68.0
 internal fun mapCameraTilt(world:World,enabled:Boolean,navigating:Boolean=false,previewTilt:Double?=null):Double =
-    previewTilt ?: if(!enabled) 0.0 else if(navigating) DRIVE_TILT else world.mapArt().tilt.takeIf { it>0.0 } ?: 45.0
+    previewTilt ?: if(!enabled) 0.0 else if(navigating) {
+        if(world==World.GTA_VI) GTA_VI_DRIVE_TILT else DRIVE_TILT
+    } else world.mapArt().tilt.takeIf { it>0.0 } ?: 45.0
 private fun color(hex:String)=Color.parseColor(hex)
 private fun World.markerInk()=when(mapArt().marker){MarkerArt.PHOSPHOR->color("#A4F780");MarkerArt.TECH,MarkerArt.SHEIKAH->color("#7DDDEC");MarkerArt.GOLD->color("#ECD797");else->Color.WHITE}
 private object PoiAtlas {
