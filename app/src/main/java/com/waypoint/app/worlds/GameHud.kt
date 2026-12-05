@@ -105,11 +105,11 @@ private fun buildHudPalette(world:World,isNight:Boolean):HudPalette {
     }
     // The Machine Atlas accent is its restrained rust; the paper HUD stays warm all day.
     if(world==World.NIER)return base
-    val brandBase=base.copy(accent=questInk(WaypointColors.accent,base.panel.copy(alpha=1f)))
+    val brandBase=if(world==World.GTA_VI)base else base.copy(accent=questInk(WaypointColors.accent,base.panel.copy(alpha=1f)))
     if(!isNight)return brandBase
     val nightSurface=blendHudColor(brandBase.panel.copy(alpha=1f),Color(0xFF071018),.72f).copy(alpha=.97f)
     val foreground=Color(0xFFF2F5EF)
-    val accent=questInk(WaypointColors.accent,nightSurface)
+    val accent=if(world==World.GTA_VI)Color(0xFFB7A2D8) else questInk(WaypointColors.accent,nightSurface)
     val muted=questInk(blendHudColor(brandBase.muted,Color.White,.32f),nightSurface)
     return HudPalette(nightSurface,foreground,accent,muted)
 }
