@@ -319,6 +319,7 @@ private fun mapPoiGtaVi(kind:String,night:Boolean):Bitmap {
     paint.style=Paint.Style.STROKE;paint.strokeWidth=2.2f;paint.color=accent;canvas.drawCircle(32f,31f,25f,paint)
     val path=Path()
     when(kind) {
+        "place"->{path.moveTo(32f,49f);path.cubicTo(27f,41f,17f,32f,17f,26f);path.cubicTo(17f,17f,23f,12f,32f,12f);path.cubicTo(41f,12f,47f,17f,47f,26f);path.cubicTo(47f,32f,37f,41f,32f,49f);path.close();path.addCircle(32f,26f,5f,Path.Direction.CW)}
         "food","restaurant","fast_food"->{path.moveTo(21f,17f);path.lineTo(21f,45f);path.moveTo(16f,17f);path.lineTo(16f,28f);path.lineTo(26f,28f);path.lineTo(26f,17f);path.moveTo(43f,17f);path.lineTo(43f,45f);path.moveTo(37f,17f);path.lineTo(37f,30f);path.lineTo(43f,30f)}
         "cafe"->{path.addRoundRect(18f,23f,40f,42f,3f,3f,Path.Direction.CW);path.moveTo(40f,26f);path.quadTo(52f,24f,48f,35f);path.lineTo(40f,35f);path.moveTo(22f,17f);path.lineTo(22f,20f);path.moveTo(31f,17f);path.lineTo(31f,20f)}
         "fuel","ev_charging"->{path.addRect(19f,17f,37f,45f,Path.Direction.CW);path.addRect(22f,20f,34f,29f,Path.Direction.CW);path.moveTo(37f,28f);path.lineTo(45f,28f);path.lineTo(45f,41f);path.lineTo(49f,41f);path.lineTo(49f,23f)}
