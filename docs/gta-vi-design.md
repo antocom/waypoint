@@ -108,3 +108,12 @@ This is a camera-policy pass, not yet the complete Overworld driving minimap. Bu
 - Other worlds keep the existing generic curve unchanged. Heading-follow, smoothed position frames, maneuver-aware framing, turn yaw, and the 60° GTA VI pitch are preserved.
 - GTA VI uses a slightly higher maneuver zoom floor (15.0 vs 14.5) so the camera does not pull quite as far back for distant turns. The existing turn geometry can still request a wider view when required.
 - Added a policy regression test for stopped and fast GTA VI driving poses and their unchanged 60° pitch. Runtime appearance and motion still require an Android device; no build or test run is claimed.
+
+
+## GTA VI cornering anticipation pass
+
+- The GTA VI follow camera now eases its look-ahead yaw with a smoothstep curve. The camera begins and ends the anticipation with zero blend slope, reducing the impression of a sudden steering snap as the maneuver enters or leaves the framing window.
+- GTA VI caps this anticipatory yaw at 65° and spreads the blend over 1.35 zoom levels. The generic worlds retain their existing linear blend, 90° cap and one-level range.
+- This only changes the camera's preview orientation toward the next actionable route maneuver; it does not alter GPS heading, route geometry, turn instructions, vehicle position or the camera's 60° pitch.
+- Added a policy test that checks the eased GTA VI response and confirms the generic linear response remains 45° for the same sample.
+- The change is source-level only until Android runtime testing confirms that the camera feels natural through real intersections and closely spaced turns. No build or test execution is claimed.
