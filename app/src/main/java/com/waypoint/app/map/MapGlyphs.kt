@@ -39,6 +39,6 @@ internal fun World.mapFontName()=when(this) {
     World.PIXEL->"Waypoint Pixel"
     World.OLD_WEST->"Waypoint Western"
     World.RIVIA,World.LANDS_BETWEEN,World.KINGDOM,World.HOGWARTS,World.MAFIA->"Waypoint Atlas"
-    World.LOS_SANTOS,World.GREEN_TERMINAL,World.SAN_ANDREAS,World.LIBERTY,World.HEAT,World.FAR_CRY->"Waypoint Condensed"
+    World.LOS_SANTOS,World.GREEN_TERMINAL,World.SAN_ANDREAS,World.GTA_VI,World.LIBERTY,World.HEAT,World.FAR_CRY->"Waypoint Condensed"
     else->"Waypoint Classic"
 }
