@@ -29,6 +29,7 @@ class NavigationCameraPolicyTest {
         assertEquals(55.0, stopped.tilt, 0.001)
         assertEquals(55.0, moving.tilt, 0.001)
         assertEquals(0.0, navigationTilt(0.0), 0.001)
+        assertEquals(68.0, navigationTilt(GTA_VI_DRIVE_TILT), 0.001)
         assertEquals(0.0, navigationTilt(Double.NaN), 0.001)
     }
 
