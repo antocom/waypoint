@@ -154,7 +154,7 @@ internal fun World.voiceFx(): VoiceFxPreset = when (this) {
         VoiceFxPreset(highPassHz = 180f, lowPassHz = 8000f, bitDepth = 12, tremoloHz = 7f, tremoloDepth = 0.08f, reverbMix = 0.15f, tailSeconds = 0.4f)
     World.GREEN_TERMINAL, World.DOS_ATLAS, World.DEFCON, World.STARFIELD, World.NIER, World.HOME_CONSOLE ->
         VoiceFxPreset(highPassHz = 200f, lowPassHz = 5200f, bitDepth = 10, holdSamples = 2, ringHz = 55f, ringMix = 0.45f, tailSeconds = 0.2f)
-    World.LOS_SANTOS, World.SAN_ANDREAS, World.VICE_COAST, World.LIBERTY, World.SAINTS, World.MAFIA ->
+    World.GTA_VI, World.LOS_SANTOS, World.SAN_ANDREAS, World.VICE_COAST, World.LIBERTY, World.SAINTS, World.MAFIA ->
         VoiceFxPreset(highPassHz = 150f, lowPassHz = 6500f, drive = 0.25f, reverbMix = 0.05f, tailSeconds = 0.15f)
     World.HEAT, World.HORIZON ->
         VoiceFxPreset(highPassHz = 200f, lowPassHz = 7500f, drive = 0.6f, reverbMix = 0.04f, tailSeconds = 0.1f)
