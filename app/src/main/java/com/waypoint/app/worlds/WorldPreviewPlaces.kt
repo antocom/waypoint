@@ -58,7 +58,7 @@ fun World.previewImage(): Int = when (this) {
     World.HEAT -> R.drawable.preview_heat
     World.RIVIA -> R.drawable.preview_rivia
     World.VICE_COAST -> R.drawable.preview_vice_coast
-    World.GTA_VI -> R.drawable.preview_vice_coast
+    World.GTA_VI -> R.drawable.art_gta_vi
     World.LIBERTY -> R.drawable.preview_liberty
     World.CTOS -> R.drawable.preview_ctos
     World.HYRULE -> R.drawable.preview_hyrule
