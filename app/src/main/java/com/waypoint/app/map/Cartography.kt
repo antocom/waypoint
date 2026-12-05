@@ -50,6 +50,7 @@ fun World.routeLineDash(mode:TravelMode?=null,navigating:Boolean=false)=when(rou
 
 /** Contrast stroke stays visible over this world's day and night map materials. */
 fun World.routeCasingColor(night:Boolean):String {
+    if(this==World.GTA_VI)return if(night)"#382A49" else "#77516F"
     if(night)return "#071018"
     val r=ground.red;val g=ground.green;val b=ground.blue
     val luminance=.2126f*r+.7152f*g+.0722f*b
