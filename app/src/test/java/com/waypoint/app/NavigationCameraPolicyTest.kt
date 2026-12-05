@@ -12,6 +12,21 @@ class NavigationCameraPolicyTest {
         assertEquals(16.2, navigationSpeedZoom(80.0), 0.001)
     }
 
+    @Test fun gtaViKeepsTheDrivingCameraCloserAtSpeed() {
+        val stopped = navigationCameraPose(
+            NavState(world = World.GTA_VI, navigating = true, speed = 0f),
+            0f, 2400, 3.0, 450.0, GTA_VI_DRIVE_TILT,
+        )
+        val fast = navigationCameraPose(
+            NavState(world = World.GTA_VI, navigating = true, speed = 30f),
+            0f, 2400, 3.0, 450.0, GTA_VI_DRIVE_TILT,
+        )
+        assertEquals(GTA_VI_NAV_ZOOM, stopped.zoom, 0.001)
+        assertEquals(GTA_VI_NAV_FAST_ZOOM, fast.zoom, 0.001)
+        assertTrue("GTA VI stays closer than the generic camera at speed", fast.zoom > NAV_FAST_ZOOM)
+        assertEquals(GTA_VI_DRIVE_TILT, fast.tilt, 0.001)
+    }
+
     @Test fun nextTurnPullsBackThenReturnsToCloseView() {
         val far = navigationTurnZoom(1400.0, 22.0, 2400, 3.0, 450.0)
         val near = navigationTurnZoom(150.0, 22.0, 2400, 3.0, 450.0)
