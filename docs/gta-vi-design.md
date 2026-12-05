@@ -79,3 +79,10 @@ Validation completed so far: both style JSON files parse; day/night layer struct
 - Added regression assertions for the GTA VI overview and driving angles, including the MapLibre 60° ceiling.
 
 This is a camera-policy pass, not yet the complete Overworld driving minimap. Building/bridge rendering, route fade, and the final world-specific marker/POI textures still need visual validation on-device. The repository test suite and Android build have not yet been run in this environment.
+
+
+## GPS route styling pass
+
+- GTA VI now uses a dedicated plum casing around the pink route, with separate day/night casing tones for contrast against the silver/cyan map.
+- During GTA VI navigation only, the GPS route and its casing receive a small width boost at every zoom level. The boost is applied both when the style is created and when navigation/world state changes, so switching worlds or entering/exiting guidance cannot leave stale widths behind.
+- Existing route geometry, snapping, alternatives and bridge/building layer ordering remain unchanged. A spatial line-progress fade has not yet been added: it requires enabling GeoJSON line metrics on the route source and validating the MapLibre Native gradient expression on-device, so it is intentionally not approximated with a misleading whole-line opacity.
