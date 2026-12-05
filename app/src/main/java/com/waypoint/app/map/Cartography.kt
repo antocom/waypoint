@@ -146,10 +146,13 @@ internal fun routeWidthAtZoom(base: Float, extra: Float): org.maplibre.android.s
         org.maplibre.android.style.expressions.Expression.stop(20, base * 2.4f + 12f + extra),
     )
 
-/** Camera padding that puts the followed vehicle about three quarters of the way down the screen while guiding. */
-internal fun drivePadding(map:org.maplibre.android.maps.MapLibreMap,navigating:Boolean)=
-    doubleArrayOf(0.0,if(navigating)map.height*DRIVE_TOP_PADDING_FRACTION else 0.0,0.0,0.0)
+/** Camera padding that keeps the followed vehicle low enough to leave a clear road-ahead view. */
+internal fun drivePadding(map:org.maplibre.android.maps.MapLibreMap,navigating:Boolean,world:World=World.SAN_ANDREAS)=
+    doubleArrayOf(0.0,if(navigating)map.height*driveTopPaddingFraction(world) else 0.0,0.0,0.0)
+internal fun driveTopPaddingFraction(world:World)=
+    if(world==World.GTA_VI)GTA_VI_DRIVE_TOP_PADDING_FRACTION else DRIVE_TOP_PADDING_FRACTION
 internal const val DRIVE_TOP_PADDING_FRACTION=0.46
+internal const val GTA_VI_DRIVE_TOP_PADDING_FRACTION=0.50
 internal const val DRIVE_TILT=55.0
 internal const val GTA_VI_DRIVE_TILT=60.0
 internal fun mapCameraTilt(world:World,enabled:Boolean,navigating:Boolean=false,previewTilt:Double?=null):Double =
