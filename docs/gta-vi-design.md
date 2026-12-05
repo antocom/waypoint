@@ -101,3 +101,10 @@ This is a camera-policy pass, not yet the complete Overworld driving minimap. Bu
 - Bridge-tagged transportation features now receive a separate dark outer deck edge and a lighter inner deck surface, drawn after ordinary road layers and motorway shoulders. The bridge filter continues to use the verified `transportation` source layer and `brunnel=bridge` metadata, so non-bridge roads are unaffected.
 - Day and night variants use the same layer order and filters, with independent palette values. The native MapLibre Android dependency is `org.maplibre.gl:android-sdk-opengl:13.7.1`; extrusion height/base and vertical-gradient properties are supported by the MapLibre Native Android style API. No unsupported ambient-occlusion property was added.
 - These are vector-style improvements, not a claim of physically accurate cast shadows or a full 3D bridge model. The shadow is a subtle translated footprint, and the deck is a layered line treatment. Rendering still needs on-device visual verification; Android compilation and tests remain unverified.
+
+## GTA VI driving minimap camera pass
+
+- GTA VI now has its own speed-to-zoom curve: the camera starts at zoom 18.7 while stopped and eases back to 17.3 at 30 m/s, instead of sharing the generic 18.5-to-16.2 curve. This keeps the close road/building context larger at speed without freezing the camera at one zoom.
+- Other worlds keep the existing generic curve unchanged. Heading-follow, smoothed position frames, maneuver-aware framing, turn yaw, and the 60° GTA VI pitch are preserved.
+- GTA VI uses a slightly higher maneuver zoom floor (15.0 vs 14.5) so the camera does not pull quite as far back for distant turns. The existing turn geometry can still request a wider view when required.
+- Added a policy regression test for stopped and fast GTA VI driving poses and their unchanged 60° pitch. Runtime appearance and motion still require an Android device; no build or test run is claimed.
