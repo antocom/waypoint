@@ -439,6 +439,7 @@ fun World.matchesGameQuery(query:String):Boolean {
         World.PIXEL->"Minecraft MC"
         World.SAN_ANDREAS->"GTA SA"
         World.VICE_COAST->"GTA VC"
+        World.GTA_VI->"GTA6 GTA VI Grand Theft Auto VI Leonida"
         World.LIBERTY->"GTA4 GTA IV"
         World.HYRULE->"BOTW TOTK Zelda"
         World.ASSASSIN->"AC Origins"
