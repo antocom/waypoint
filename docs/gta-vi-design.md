@@ -57,3 +57,15 @@ A locally sideloaded APK may work on the phone but is not, by itself, proof that
 2. Add the phone pause-map and driving HUD composition.
 3. Wire Android Auto cards and controls to the same world tokens.
 4. Add tests, build verification and a free distribution feasibility check.
+
+## Implementation status — first milestone
+
+- Registered `GTA_VI` as a separate world with a Miami preview location, Leonida wording, route color, HUD palette, condensed title type and sans-serif reading type.
+- Added separate MapLibre day/night styles with a dedicated motorway treatment and a 3D building extrusion layer using OpenMapTiles `render_height` / `render_min_height` attributes.
+- Added the original world emblem and a simple original Leonida skyline illustration.
+- Wired the world into the map-key vocabulary, spoken guidance, world picker artwork and search aliases.
+- Added the new style to the repository's style-count validation (39 day styles).
+
+Temporary asset reuse: the GTA VI POI atlas is currently based on the Vice Coast atlas, and the map material / player-marker PNGs are also reused from Vice Coast so every runtime asset path exists. These are scaffolding, not final GTA VI art. The catalogue preview raster is also still the Vice Coast preview; the new original skyline artwork is used in the world artwork gallery.
+
+Validation completed so far: both style JSON files parse; day/night layer structure matches; layer IDs are unique; all layer source references resolve; the 3D extrusion and motorway layers are present; all required GTA VI asset paths exist. GitHub Actions has not produced a workflow run for this fork branch, so Android compilation and the full test suite are not yet verified.
