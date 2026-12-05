@@ -137,6 +137,7 @@ internal fun navigationCameraPose(
             groundMeters = distance(origin, turn.point), latitude = origin.lat,
             mapHeightPx = mapHeightPx, density = density, chromeBottomPx = chromeBottomPx,
             wantedTilt = wantedTilt,
+            topPaddingFraction = driveTopPaddingFraction(state.world),
         )
     } else Double.NaN
     val zoom = navigationZoomForTurn(
@@ -146,6 +147,9 @@ internal fun navigationCameraPose(
     val bearing = if (turn != null && origin != null && rawTurnZoom.isFinite()) {
         navigationBearingTowardTurn(
             baseBearing, bearingBetween(origin, turn.point).toDouble(), speedZoom, rawTurnZoom,
+            yawCapDegrees = if (gtaVi) GTA_VI_TURN_YAW_CAP_DEGREES else NAV_TURN_YAW_CAP_DEGREES,
+            blendLevels = if (gtaVi) GTA_VI_TURN_YAW_BLEND_LEVELS else NAV_TURN_YAW_BLEND_LEVELS,
+            smoothBlend = gtaVi,
         )
     } else baseBearing
     return NavigationCameraPose(zoom, navigationTilt(wantedTilt), bearing)
