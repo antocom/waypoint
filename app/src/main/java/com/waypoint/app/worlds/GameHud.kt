@@ -89,6 +89,7 @@ private fun buildHudPalette(world:World,isNight:Boolean):HudPalette {
     World.MAFIA->HudPalette(Color(0xF2232621),Color(0xFFF4E8CE),Color(0xFFE8D29A),Color(0xFFC9C6B1))
 
     World.VICE_COAST->HudPalette(Color(0xF51E1D29),Color(0xFFFFD3EA),Color(0xFFFFAFE1),Color(0xFFD2CDD4))
+    World.GTA_VI->HudPalette(Color(0xF2D8D7DD),Color(0xFF34323D),Color(0xFF9A75C5),Color(0xFF716D7B))
     World.LIBERTY->HudPalette(Color(0xF516181A),Color(0xFFF1F1EE),Color(0xFFFFD06D),Color(0xFFB9C0C2))
     World.CTOS->HudPalette(Color(0xF5F8F9F3),Color(0xFF18272D),Color(0xFF185D89),Color(0xFF42545B))
     World.HYRULE->HudPalette(Color(0xF50B1C29),Color(0xFF9DDBF8),Color(0xFFF0D18B),Color(0xFFAAC9D7))
@@ -120,6 +121,7 @@ private fun blendHudColor(a:Color,b:Color,amount:Float)=Color(
 )
 fun hudShape(world:World):Shape=when(world) {
     World.NIER->RectangleShape
+    World.GTA_VI->RoundedCornerShape(16.dp)
     World.STALKER->CutCornerShape(4.dp)
     World.HOME_CONSOLE->RoundedCornerShape(12.dp)
     World.AINCRAD->RoundedCornerShape(4.dp)
@@ -130,6 +132,7 @@ fun hudShape(world:World):Shape=when(world) {
     else->RectangleShape
 }
 fun hudBorder(world:World):BorderStroke?=when(world) {
+    World.GTA_VI->BorderStroke(1.dp,Color(0xFF9B8AAE))
     World.STALKER->BorderStroke(1.dp,Color(0xFF778071))
     World.DIVISION->BorderStroke(1.dp,Color(0xFF9E7651))
     World.SEA_CHART->BorderStroke(1.dp,Color(0xFF8C7956))
@@ -151,6 +154,7 @@ fun hudFont(world:World):FontFamily=world.readingTypeface().family
 
 fun World.inspiration()=when(this) {
     World.NIER->"NieR:Automata"
+    World.GTA_VI->"GTA VI · Leonida"
     World.STALKER->"S.T.A.L.K.E.R.: Shadow of Chernobyl"
     World.DIVISION->"Tom Clancy’s The Division"
     World.SEA_CHART->"Sea of Thieves"
