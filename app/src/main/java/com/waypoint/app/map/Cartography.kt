@@ -3,10 +3,37 @@ package com.waypoint.app
 import android.content.Context
 import android.graphics.*
 
-internal fun mapMaterial(context:Context,world:World,night:Boolean):Bitmap? = runCatching {
-    context.assets.open("map-materials/${world.file}_${if(night)"night" else "day"}.png")
-        .use(BitmapFactory::decodeStream)
-}.getOrNull()
+internal fun mapMaterial(context:Context,world:World,night:Boolean):Bitmap? {
+    if(world==World.GTA_VI) {
+        // Original procedural GTA VI material: restrained paper grain, cool silver daylight / teal night.
+        val size=128
+        val bitmap=Bitmap.createBitmap(size,size,Bitmap.Config.ARGB_8888)
+        val canvas=Canvas(bitmap)
+        val base=if(night)Color.rgb(18,39,43) else Color.rgb(211,211,216)
+        canvas.drawColor(base)
+        val paint=Paint(Paint.ANTI_ALIAS_FLAG)
+        val seed=0x6A71
+        for(y in 0 until size step 4) for(x in 0 until size step 4) {
+            val n=((x*37+y*71+seed*13) xor (x*y*3)) and 15
+            val alpha=if(n<8)5+n else 3+n/2
+            paint.color=if((x+y+n)%3==0) Color.argb(alpha,255,255,255) else Color.argb(alpha,0,0,0)
+            canvas.drawRect(x.toFloat(),y.toFloat(),(x+2).toFloat(),(y+2).toFloat(),paint)
+        }
+        paint.style=Paint.Style.STROKE
+        paint.strokeWidth=1f
+        paint.color=if(night)Color.argb(12,122,184,179) else Color.argb(14,103,112,132)
+        for(i in 0..8) {
+            val y=i*16f
+            canvas.drawLine(0f,y,size.toFloat(),y+if(i%2==0)2f else -2f,paint)
+        }
+        bitmap.density=android.util.DisplayMetrics.DENSITY_DEFAULT*2
+        return bitmap
+    }
+    return runCatching {
+        context.assets.open("map-materials/${world.file}_${if(night)"night" else "day"}.png")
+            .use(BitmapFactory::decodeStream)
+    }.getOrNull()
+}
 
 /**
  * Per-world texture kit: every PNG in assets/map-textures/<world>/ becomes a style image named after
@@ -235,6 +262,19 @@ internal fun playerIconSize(base:Float):org.maplibre.android.style.expressions.E
         org.maplibre.android.style.expressions.Expression.stop(22f,base*1.1f))
 }
 internal fun mapPlayer(world:World):Bitmap {
+    if(world==World.GTA_VI) {
+        val b=Bitmap.createBitmap(96,104,Bitmap.Config.ARGB_8888)
+        val canvas=Canvas(b)
+        val p=Paint(Paint.ANTI_ALIAS_FLAG)
+        p.color=Color.argb(75,24,34,48);canvas.drawCircle(48f,53f,37f,p)
+        p.color=color("#D8D7DD");canvas.drawCircle(48f,53f,31f,p)
+        p.color=color("#5B526C");p.style=Paint.Style.STROKE;p.strokeWidth=3f;canvas.drawCircle(48f,53f,31f,p)
+        val arrow=Path().apply{moveTo(48f,9f);lineTo(69f,75f);lineTo(48f,63f);lineTo(27f,75f);close()}
+        p.style=Paint.Style.FILL;p.color=color("#F4F2F4");canvas.drawPath(arrow,p)
+        p.style=Paint.Style.STROKE;p.strokeWidth=3f;p.color=color("#8C70B5");canvas.drawPath(arrow,p)
+        p.style=Paint.Style.FILL;p.color=color("#8C70B5");canvas.drawCircle(48f,53f,5f,p)
+        return b
+    }
     val b=Bitmap.createBitmap(96,104,Bitmap.Config.ARGB_8888);val c=Canvas(b);val p=Paint(Paint.ANTI_ALIAS_FLAG);val ink=if(world==World.SAINTS)color("#FFDA45") else world.markerInk()
     fun line(path:Path,color:Int,width:Float=7f) { p.color=Color.BLACK;p.style=Paint.Style.STROKE;p.strokeWidth=width+4f;p.strokeJoin=Paint.Join.ROUND;p.strokeCap=Paint.Cap.ROUND;c.drawPath(path,p);p.color=color;p.strokeWidth=width;c.drawPath(path,p) }
     fun shape(path:Path,fill:Int=ink) { p.style=Paint.Style.FILL;p.color=Color.BLACK;c.drawPath(path,p);p.color=fill;c.drawPath(path,p);p.style=Paint.Style.STROKE;p.color=Color.BLACK;p.strokeWidth=5f;p.strokeJoin=Paint.Join.ROUND;c.drawPath(path,p);p.style=Paint.Style.FILL }
@@ -267,7 +307,36 @@ internal fun mapPlayer(context:Context,world:World):Bitmap =
     }.getOrNull()?.also { it.density=android.util.DisplayMetrics.DENSITY_DEFAULT } ?: mapPlayer(world)
     else mapPlayer(world)
 
+private fun mapPoiGtaVi(kind:String,night:Boolean):Bitmap {
+    val bitmap=Bitmap.createBitmap(64,64,Bitmap.Config.ARGB_8888)
+    val canvas=Canvas(bitmap)
+    val paint=Paint(Paint.ANTI_ALIAS_FLAG)
+    val fill=if(night)color("#263B43") else color("#D8D7DD")
+    val ink=if(night)color("#D7D1E2") else color("#3C4652")
+    val accent=if(night)color("#B58DD8") else color("#8A6CB0")
+    paint.color=Color.argb(60,12,22,32);canvas.drawCircle(32f,33f,27f,paint)
+    paint.color=fill;canvas.drawCircle(32f,31f,25f,paint)
+    paint.style=Paint.Style.STROKE;paint.strokeWidth=2.2f;paint.color=accent;canvas.drawCircle(32f,31f,25f,paint)
+    val path=Path()
+    when(kind) {
+        "food","restaurant","fast_food"->{path.moveTo(21f,17f);path.lineTo(21f,45f);path.moveTo(16f,17f);path.lineTo(16f,28f);path.lineTo(26f,28f);path.lineTo(26f,17f);path.moveTo(43f,17f);path.lineTo(43f,45f);path.moveTo(37f,17f);path.lineTo(37f,30f);path.lineTo(43f,30f)}
+        "cafe"->{path.addRoundRect(18f,23f,40f,42f,3f,3f,Path.Direction.CW);path.moveTo(40f,26f);path.quadTo(52f,24f,48f,35f);path.lineTo(40f,35f);path.moveTo(22f,17f);path.lineTo(22f,20f);path.moveTo(31f,17f);path.lineTo(31f,20f)}
+        "fuel","ev_charging"->{path.addRect(19f,17f,37f,45f,Path.Direction.CW);path.addRect(22f,20f,34f,29f,Path.Direction.CW);path.moveTo(37f,28f);path.lineTo(45f,28f);path.lineTo(45f,41f);path.lineTo(49f,41f);path.lineTo(49f,23f)}
+        "parking"->{path.moveTo(23f,46f);path.lineTo(23f,17f);path.lineTo(40f,17f);path.quadTo(51f,17f,51f,29f);path.quadTo(51f,40f,40f,40f);path.lineTo(23f,40f)}
+        "stay","lodging"->{path.moveTo(17f,44f);path.lineTo(17f,23f);path.moveTo(17f,35f);path.lineTo(48f,35f);path.lineTo(48f,44f);path.moveTo(22f,34f);path.lineTo(22f,27f);path.quadTo(31f,20f,37f,27f);path.lineTo(37f,34f)}
+        "pub","bar"->{path.addRoundRect(20f,18f,41f,43f,3f,3f,Path.Direction.CW);path.moveTo(41f,24f);path.quadTo(52f,22f,48f,34f);path.lineTo(41f,34f);path.moveTo(24f,47f);path.lineTo(39f,47f)}
+        "health","hospital","pharmacy"->{path.moveTo(27f,17f);path.lineTo(37f,17f);path.lineTo(37f,26f);path.lineTo(46f,26f);path.lineTo(46f,36f);path.lineTo(37f,36f);path.lineTo(37f,45f);path.lineTo(27f,45f);path.lineTo(27f,36f);path.lineTo(18f,36f);path.lineTo(18f,26f);path.lineTo(27f,26f);path.close()}
+        "nature","park"->{path.moveTo(32f,15f);path.lineTo(47f,37f);path.lineTo(17f,37f);path.close();path.moveTo(32f,37f);path.lineTo(32f,47f)}
+        "cash","bank","atm"->{path.addCircle(32f,31f,17f,Path.Direction.CW);path.moveTo(38f,23f);path.lineTo(28f,23f);path.lineTo(25f,29f);path.lineTo(38f,34f);path.lineTo(35f,40f);path.lineTo(25f,40f)}
+        "education","school"->{path.moveTo(14f,25f);path.lineTo(32f,16f);path.lineTo(50f,25f);path.lineTo(32f,34f);path.close();path.moveTo(20f,31f);path.lineTo(20f,41f);path.quadTo(32f,49f,44f,41f);path.lineTo(44f,31f)}
+        else->{path.moveTo(16f,29f);path.lineTo(32f,15f);path.lineTo(48f,29f);path.moveTo(21f,28f);path.lineTo(21f,45f);path.lineTo(43f,45f);path.lineTo(43f,28f);path.moveTo(28f,45f);path.lineTo(28f,35f);path.lineTo(36f,35f);path.lineTo(36f,45f)}
+    }
+    paint.style=Paint.Style.STROKE;paint.strokeWidth=3.1f;paint.strokeCap=Paint.Cap.ROUND;paint.strokeJoin=Paint.Join.ROUND;paint.color=ink;canvas.drawPath(path,paint)
+    return bitmap
+}
+
 internal fun mapPoi(context:Context,kind:String,world:World,night:Boolean=false):Bitmap {
+    if(world==World.GTA_VI) return mapPoiGtaVi(kind,night)
     if(world==World.LIBERTY) LibertyBlips.icon(context,kind)?.let { return it }
     PoiAtlas.icon(context,kind,world,night)?.let { return it }
     if(world.mapArt().marker==MarkerArt.PIXEL && kind in setOf("food","stay"))
@@ -305,12 +374,23 @@ internal fun mapPoi(context:Context,kind:String,world:World,night:Boolean=false)
     p.color=accent;p.strokeWidth=if(art==MarkerArt.PIXEL)4.5f else 3.3f;c.drawPath(glyph,p)
     return b
 }
-internal fun mapDestination(context:Context,world:World,night:Boolean):Bitmap = runCatching {
+internal fun mapDestination(context:Context,world:World,night:Boolean):Bitmap {
+    if(world==World.GTA_VI) {
+        val b=Bitmap.createBitmap(80,80,Bitmap.Config.ARGB_8888)
+        val canvas=Canvas(b);val p=Paint(Paint.ANTI_ALIAS_FLAG)
+        p.color=Color.argb(75,30,25,42);canvas.drawCircle(40f,40f,32f,p)
+        p.style=Paint.Style.STROKE;p.strokeWidth=7f;p.color=color(if(night)"#382A49" else "#77516F");canvas.drawCircle(40f,40f,24f,p)
+        p.strokeWidth=4f;p.color=color(if(night)"#F59ED6" else "#F18ACB");canvas.drawCircle(40f,40f,19f,p)
+        p.style=Paint.Style.FILL;p.color=color(if(night)"#F5C6E5" else "#FFFFFF");canvas.drawCircle(40f,40f,6f,p)
+        return b
+    }
+    return runCatching {
     val suffix=if(night)"_night" else ""
     val source=context.assets.open("map-markers/${world.file}$suffix.png").use(BitmapFactory::decodeStream)
         ?: return@runCatching null
     Bitmap.createScaledBitmap(source,80,80,true).also { source.recycle() }
 }.getOrNull() ?: mapDestinationFallback(world)
+}
 
 private fun mapDestinationFallback(world:World):Bitmap {
     val b=Bitmap.createBitmap(80,80,Bitmap.Config.ARGB_8888);val c=Canvas(b);val p=Paint(Paint.ANTI_ALIAS_FLAG).apply{color=color(world.routeColor);style=Paint.Style.STROKE;strokeWidth=5f}
