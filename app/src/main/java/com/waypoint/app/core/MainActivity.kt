@@ -1189,7 +1189,7 @@ internal fun World.routeStyle()=when {
     this==World.PIXEL -> WorldRouteStyle.PIXEL
     this in setOf(World.NIGHT_CITY,World.GREEN_TERMINAL,World.LIBERTY,World.SPIDER,World.SAINTS) -> WorldRouteStyle.NEON
     this in setOf(World.OLD_WEST,World.RIVIA,World.HYRULE,World.SKYRIM,World.LANDS_BETWEEN,World.ASSASSIN,World.FAR_CRY,World.GHOST,World.BRIDGES,World.HORIZON_WILDS,World.HOGWARTS,World.KINGDOM,World.JUST_CAUSE) -> WorldRouteStyle.TRAIL
-    this in setOf(World.VICE_COAST,World.HORIZON,World.HEAT) -> WorldRouteStyle.COAST
+    this in setOf(World.VICE_COAST,World.HORIZON,World.HEAT,World.GTA_VI) -> WorldRouteStyle.COAST
     else -> WorldRouteStyle.URBAN
 }
 

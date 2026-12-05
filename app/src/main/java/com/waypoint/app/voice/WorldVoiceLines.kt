@@ -45,6 +45,10 @@ internal fun World.voiceLines():WorldVoiceLines=voiceStyle().let { style ->
             "Your sunlit city map is loaded.","A fresh journey on the coast map.",
             "Your next stop is marked.","Another chapter in your city journey.",
             "Time to enjoy your next stop.","Your coastal navigator is standing by.")
+        World.GTA_VI -> style.withLines(
+            "Leonida map loaded. Route is ready.","Your next stop is marked on the state map.",
+            "Pink route is active. Keep moving.","Next waypoint coming up.",
+            "You've reached your destination in Leonida.","Route complete. Enjoy the waterfront.")
         World.LIBERTY -> style.withLines(
             "Your city atlas is open.","Another city journey is planned.",
             "The next waypoint is marked.","Your city atlas is keeping pace.",

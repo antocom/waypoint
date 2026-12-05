@@ -27,8 +27,8 @@ function structure(style) {
 }
 
 const dayFiles = files.filter(file => !file.endsWith('_night.json') && !file.startsWith('division_holo'));
-if (dayFiles.length !== 38) {
-  console.error(`Expected 38 world day styles; found ${dayFiles.length}`);
+if (dayFiles.length !== 39) {
+  console.error(`Expected 39 world day styles; found ${dayFiles.length}`);
   total += 1;
 }
 const signatures = new Set();
@@ -49,9 +49,66 @@ for (const file of dayFiles) {
     total += 1;
   }
 }
-if (signatures.size !== 38) {
-  console.error(`Expected 38 structurally distinct world styles; found ${signatures.size}`);
+if (signatures.size !== 39) {
+  console.error(`Expected 39 structurally distinct world styles; found ${signatures.size}`);
   total += 1;
+}
+
+for (const file of ['gta_vi.json', 'gta_vi_night.json']) {
+  const style = styles.get(file);
+  if (!style) {
+    console.error(`Missing required GTA VI style: ${file}`);
+    total += 1;
+    continue;
+  }
+  const ids = style.layers.map(layer => layer.id);
+  const index = id => ids.indexOf(id);
+  const required = [
+    'waypoint-building-footprint-shadow',
+    'waypoint-buildings',
+    'waypoint-buildings-3d',
+    'gta-vi-motorway-shoulder',
+    'waypoint-bridge-structure',
+    'waypoint-bridge-deck',
+    'waypoint-city-labels',
+  ];
+  for (const id of required) {
+    if (index(id) < 0) {
+      console.error(`${file}: missing GTA VI cartography layer ${id}`);
+      total += 1;
+    }
+  }
+  if (!(index('waypoint-building-footprint-shadow') < index('waypoint-buildings') &&
+        index('waypoint-buildings') < index('waypoint-buildings-3d'))) {
+    console.error(`${file}: building shadow/fill/extrusion order is invalid`);
+    total += 1;
+  }
+  if (!(index('gta-vi-motorway-shoulder') < index('waypoint-bridge-structure') &&
+        index('waypoint-bridge-structure') < index('waypoint-bridge-deck') &&
+        index('waypoint-bridge-deck') < index('waypoint-city-labels'))) {
+    console.error(`${file}: bridge deck must render above roads but below labels`);
+    total += 1;
+  }
+  const extrusion = style.layers.find(layer => layer.id === 'waypoint-buildings-3d');
+  if (extrusion?.type !== 'fill-extrusion' ||
+      extrusion['source-layer'] !== 'building' ||
+      extrusion.paint?.['fill-extrusion-vertical-gradient'] !== true) {
+    console.error(`${file}: 3D building extrusion is incomplete`);
+    total += 1;
+  }
+  const shadow = style.layers.find(layer => layer.id === 'waypoint-building-footprint-shadow');
+  if (shadow?.type !== 'fill' || shadow['source-layer'] !== 'building') {
+    console.error(`${file}: building footprint shadow must use building polygons`);
+    total += 1;
+  }
+  const bridge = style.layers.find(layer => layer.id === 'waypoint-bridge-structure');
+  const deck = style.layers.find(layer => layer.id === 'waypoint-bridge-deck');
+  if (bridge?.['source-layer'] !== 'transportation' ||
+      deck?.['source-layer'] !== 'transportation' ||
+      JSON.stringify(bridge.filter) !== JSON.stringify(deck.filter)) {
+    console.error(`${file}: bridge casing and deck must share transportation bridge metadata`);
+    total += 1;
+  }
 }
 
 console.log(`${files.length} styles checked; ${total} errors; ${signatures.size} distinct world map grammars`);

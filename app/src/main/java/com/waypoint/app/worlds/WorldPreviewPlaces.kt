@@ -15,6 +15,7 @@ fun World.previewPlace(): WorldPreviewPlace = when (this) {
     World.HEAT -> WorldPreviewPlace("Mumbai · BKC", 19.0660, 72.8680, 15.6)
     World.RIVIA -> WorldPreviewPlace("Darjeeling · Mall Road", 27.0410, 88.2640, 15.2)
     World.VICE_COAST -> WorldPreviewPlace("Panaji · Waterfront", 15.4980, 73.8270, 15.2)
+    World.GTA_VI -> WorldPreviewPlace("Miami · Downtown", 25.7743, -80.1937, 15.2)
     World.LIBERTY -> WorldPreviewPlace("Kolkata · Park Street", 22.5510, 88.3520, 15.8)
     World.CTOS -> WorldPreviewPlace("Hyderabad · HITEC City", 17.4480, 78.3780, 15.8)
     World.HYRULE -> WorldPreviewPlace("Shillong · Ward's Lake", 25.5740, 91.8820, 14.6)
@@ -57,6 +58,7 @@ fun World.previewImage(): Int = when (this) {
     World.HEAT -> R.drawable.preview_heat
     World.RIVIA -> R.drawable.preview_rivia
     World.VICE_COAST -> R.drawable.preview_vice_coast
+    World.GTA_VI -> R.drawable.art_gta_vi
     World.LIBERTY -> R.drawable.preview_liberty
     World.CTOS -> R.drawable.preview_ctos
     World.HYRULE -> R.drawable.preview_hyrule

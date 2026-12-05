@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
@@ -113,7 +114,7 @@ internal fun ChromeButton(world: World, icon: ImageVector, label: String, onClic
         .clickable(role = Role.Button, onClick = onClick)
         .semantics { contentDescription = label; stateText?.let { stateDescription = it } },
         contentAlignment = Alignment.Center) {
-        Surface(color = p.panel, contentColor = p.foreground, shape = hudShape(world),
+        Surface(color = p.panel, contentColor = p.foreground, shape = if (world == World.GTA_VI) CircleShape else hudShape(world),
             border = hudBorder(world), modifier = Modifier.size(hudToolVisualSize(hudSize))) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(icon, null, Modifier.size(when (hudSize) {

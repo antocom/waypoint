@@ -1,13 +1,13 @@
 name: Android
 
 on:
+  workflow_dispatch:
   push:
-    branches: [dev, main]
+    branches: [dev, main, gta-vi-design]
     # A.T.L.A.S. and static website edits do not change the Android package.
     paths-ignore:
       - 'tools/waypoint-discord-bot/**'
       - '.github/workflows/discord-ticket-issue.yml'
-      - '.github/workflows/android.yml'
       - '.github/workflows/release.yml'
       - 'docs/milestones.html'
       - 'docs/index.html'

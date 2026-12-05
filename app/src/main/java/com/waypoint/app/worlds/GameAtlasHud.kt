@@ -101,7 +101,7 @@ internal fun atlasToolCaption(label:String)=when(label) {
     val background=if(light)p.foreground else p.panel
     val foreground=if(light)p.panel else p.foreground
     val artworkIcon=if(world==World.NIER)null else waypointControlArtworkFor(label)
-    val shape=if(round)CircleShape else hudShape(world)
+    val shape=if(round || world==World.GTA_VI)CircleShape else hudShape(world)
     val targetSize=hudToolTargetSize(hudSize)
     val visualSize=hudToolVisualSize(hudSize)
     val toolWidth=hudToolColumnWidth(hudSize)

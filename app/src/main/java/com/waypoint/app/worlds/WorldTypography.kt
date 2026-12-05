@@ -57,6 +57,7 @@ internal fun World.titleTypeface(): WorldTypeface=when(this) {
     World.HOGWARTS,World.KINGDOM,World.MAFIA -> WorldTypeface.ATLAS_TITLE
     World.AINCRAD,World.HOME_CONSOLE,World.NIER -> WorldTypeface.SANS
     World.VICE_COAST -> WorldTypeface.VICE_TITLE
+    World.GTA_VI -> WorldTypeface.DISPLAY
     World.LOS_SANTOS,World.SAN_ANDREAS,World.LIBERTY -> WorldTypeface.GTA_TITLE
     World.OLD_WEST -> WorldTypeface.WESTERN_TITLE
     World.RIVIA -> WorldTypeface.READING_SERIF
@@ -75,6 +76,6 @@ internal fun World.readingTypeface(): WorldTypeface=when(this) {
     World.OLD_WEST -> WorldTypeface.WESTERN
     World.GREEN_TERMINAL,World.STALKER -> WorldTypeface.PIP_BOY
     World.SEA_CHART,World.LANDS_BETWEEN,World.RIVIA,World.KINGDOM,World.HOGWARTS,World.MAFIA -> WorldTypeface.READING_SERIF
-    World.AINCRAD,World.HOME_CONSOLE,World.NIER,World.CTOS,World.HORIZON,World.SAINTS -> WorldTypeface.SANS
+    World.AINCRAD,World.HOME_CONSOLE,World.NIER,World.CTOS,World.HORIZON,World.SAINTS,World.GTA_VI -> WorldTypeface.SANS
     else -> WorldTypeface.DISPLAY
 }

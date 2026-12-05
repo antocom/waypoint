@@ -15,6 +15,7 @@ internal data class VehicleLivery(val car: WorldTransport,val bike: WorldTranspo
     val body: String,val trim: String,val pixel: Boolean=false,val wire: Boolean=false)
 
 internal fun World.vehicleLivery(): VehicleLivery = when(this) {
+    World.GTA_VI -> VehicleLivery(WorldTransport.SPORTS_CAR,WorldTransport.MOTORCYCLE,"#D8C6D4","#D95F91")
     World.LOS_SANTOS -> VehicleLivery(WorldTransport.SPORTS_CAR,WorldTransport.MOTORCYCLE,"#CAD8B5","#8060B7")
     World.OLD_WEST -> VehicleLivery(WorldTransport.HORSE,WorldTransport.HORSE,"#AE754C","#EED5A3")
     World.NIGHT_CITY -> VehicleLivery(WorldTransport.SPORTS_CAR,WorldTransport.MOTORCYCLE,"#E6CF44","#68E7ED")

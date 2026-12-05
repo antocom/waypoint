@@ -47,11 +47,30 @@ import org.maplibre.android.style.layers.*
 import org.maplibre.android.style.layers.PropertyFactory.*
 import java.util.Locale
 import org.maplibre.android.style.sources.GeoJsonSource
+import org.maplibre.android.style.sources.GeoJsonOptions
 import org.maplibre.geojson.*
 import org.maplibre.android.style.expressions.Expression.*
 
 /** Physical pixels, measured from the native map's edges to the uncovered viewport. */
 data class MapViewportInsets(val left:Int,val top:Int,val right:Int,val bottom:Int)
+
+/**
+ * The active route starts at the snapped vehicle position and runs forward to the destination.
+ * Fade only its first short segment so the pink line emerges smoothly from beneath the player marker.
+ * MapLibre evaluates this against distance along the GeoJSON line, not screen-space opacity.
+ */
+private fun gtaViRouteGradient(night:Boolean,casing:Boolean=false):org.maplibre.android.style.expressions.Expression {
+    val red=when { casing && night->56;casing->119;night->245;else->241 }
+    val green=when { casing && night->42;casing->81;night->158;else->138 }
+    val blue=when { casing && night->73;casing->111;night->214;else->203 }
+    return interpolate(linear(),lineProgress(),
+        stop(0f,rgba(red,green,blue,0f)),
+        stop(.035f,rgba(red,green,blue,.22f)),
+        stop(.12f,rgba(red,green,blue,.88f)),
+        stop(.2f,rgba(red,green,blue,1f)),
+        stop(1f,rgba(red,green,blue,1f))
+    )
+}
 
 @Composable
 internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String?)->Unit, modifier: Modifier=Modifier,active:Boolean=true,routeInsets:MapViewportInsets?=null,onBearing:(Float)->Unit={},cameraZoomOverride:Double?=null,cameraTiltOverride:Double?=null,styleFileOverride:String?=null,cameraCenterOverride:Coordinate?=null,onAwayFromUser:(Boolean)->Unit={},onSelectRoute:(Int)->Unit={},showScaleBar:Boolean=false,scaleBarInsets:MapViewportInsets?=null,nearbyPlaces:List<NearbyPlace> = emptyList(),onVisibleMapArea:(OfflineMapArea?)->Unit={},onBrowseMapCamera:(Coordinate,Double)->Unit={_,_->},onNearbyPlaceClick:(NearbyPlace)->Unit={place->onPin(place.asWaypointPlace())}) {
@@ -435,9 +454,13 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
                 all(socialPoi,lte(poiRank,step(zoom(),literal(80),stop(17.5,literal(160)),stop(18.6,literal(999))))),readablePoiScale))
             style.addLayer(poiLayer("waypoint-essential-places",13.2f,
                 all(essentialPoi,lte(poiRank,step(zoom(),literal(2),stop(14.5,literal(12)),stop(16f,literal(36)),stop(17.5,literal(100)),stop(18.6,literal(999))))),readablePoiScale))
-            style.addSource(GeoJsonSource("route",FeatureCollection.fromFeatures(emptyArray<Feature>())))
-            style.addRouteLayerBelowBuildings(LineLayer("route-casing","route").withProperties(lineColor(currentState.world.routeCasingColor(mapNight)),lineWidth(routeWidthAtZoom(art.routeWidth,4f)),lineDasharray(currentState.world.routeLineDash(currentState.mode,currentState.navigating)),lineJoin(Property.LINE_JOIN_ROUND),lineCap(Property.LINE_CAP_ROUND)))
-            style.addRouteLayerBelowBuildings(LineLayer("route-line","route").withProperties(lineColor(currentState.world.routeColor),lineWidth(routeWidthAtZoom(art.routeWidth,0f)),lineDasharray(currentState.world.routeLineDash(currentState.mode,currentState.navigating)),lineJoin(Property.LINE_JOIN_ROUND),lineCap(Property.LINE_CAP_ROUND)))
+            style.addSource(GeoJsonSource("route",FeatureCollection.fromFeatures(emptyArray<Feature>()),GeoJsonOptions().withLineMetrics(true)))
+            val gtaRouteBoost=if(currentState.world==World.GTA_VI && currentState.navigating)2.0f else 0f
+            // Gradient casing and pink core are separate solid-line layers: MapLibre disables line-gradient when line-dasharray is set.
+            style.addRouteLayerBelowBuildings(LineLayer("route-casing-gta-gradient","route").withProperties(lineGradient(gtaViRouteGradient(mapNight,true)),lineWidth(routeWidthAtZoom(art.routeWidth,4f+gtaRouteBoost)),lineOpacity(1f),lineJoin(Property.LINE_JOIN_ROUND),lineCap(Property.LINE_CAP_ROUND),visibility(if(currentState.world==World.GTA_VI && currentState.navigating)"visible" else "none")))
+            style.addRouteLayerBelowBuildings(LineLayer("route-line-gta-gradient","route").withProperties(lineGradient(gtaViRouteGradient(mapNight)),lineWidth(routeWidthAtZoom(art.routeWidth,gtaRouteBoost)),lineOpacity(1f),lineJoin(Property.LINE_JOIN_ROUND),lineCap(Property.LINE_CAP_ROUND),visibility(if(currentState.world==World.GTA_VI && currentState.navigating)"visible" else "none")))
+            style.addRouteLayerBelowBuildings(LineLayer("route-casing","route").withProperties(lineColor(currentState.world.routeCasingColor(mapNight)),lineWidth(routeWidthAtZoom(art.routeWidth,4f+gtaRouteBoost)),lineDasharray(currentState.world.routeLineDash(currentState.mode,currentState.navigating)),lineJoin(Property.LINE_JOIN_ROUND),lineCap(Property.LINE_CAP_ROUND),visibility(if(currentState.world==World.GTA_VI && currentState.navigating)"none" else "visible")))
+            style.addRouteLayerBelowBuildings(LineLayer("route-line","route").withProperties(lineColor(currentState.world.routeColor),lineWidth(routeWidthAtZoom(art.routeWidth,gtaRouteBoost)),lineDasharray(currentState.world.routeLineDash(currentState.mode,currentState.navigating)),lineJoin(Property.LINE_JOIN_ROUND),lineCap(Property.LINE_CAP_ROUND),visibility(if(currentState.world==World.GTA_VI && currentState.navigating)"none" else "visible")))
             // Other ways to the same place: quieter lines under the chosen route, tap one to take it.
             style.addSource(GeoJsonSource("route-alt",FeatureCollection.fromFeatures(emptyArray<Feature>())))
             style.addLayerBelow(LineLayer("route-alt-casing","route-alt").withProperties(lineColor(currentState.world.routeCasingColor(mapNight)),lineWidth(routeWidthAtZoom(art.routeWidth,3f)),lineOpacity(.85f),lineJoin(Property.LINE_JOIN_ROUND),lineCap(Property.LINE_CAP_ROUND)),"route-casing")
@@ -461,7 +484,7 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
             loadedStyleFile=requestedFile;styleReady=requestedEpoch
         }
     }
-    LaunchedEffect(active,styleReady,state.mode,state.navigating,state.offRoute,state.routing,mapNight) {
+    LaunchedEffect(active,styleReady,state.world,state.mode,state.navigating,state.offRoute,state.routing,mapNight) {
         if(!active || styleReady==0)return@LaunchedEffect
         val style=map?.style ?: return@LaunchedEffect
         // World-specific line patterns carry the theme; walk and active guidance
@@ -469,8 +492,12 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
         val dotted=state.world.routeGrammar(state.mode,state.navigating)==RouteGrammar.DOTS
         val routeColor=if(state.world==World.SAINTS && state.navigating)"#86D955" else state.world.routeColor
         val routeDash=state.world.routeLineDash(state.mode,state.navigating)
-        style.getLayerAs<LineLayer>("route-line")?.setProperties(lineColor(routeColor),lineOpacity(if(state.offRoute || state.routing && state.navigating).45f else 1f),lineDasharray(routeDash))
-        style.getLayerAs<LineLayer>("route-casing")?.setProperties(lineColor(state.world.routeCasingColor(mapNight)),lineDasharray(routeDash),lineOpacity(if(dotted)0f else 1f))
+        val gtaRouteBoost=if(state.world==World.GTA_VI && state.navigating)2.0f else 0f
+        val gtaGradientActive=state.world==World.GTA_VI && state.navigating
+        style.getLayerAs<LineLayer>("route-line")?.setProperties(lineColor(routeColor),lineWidth(routeWidthAtZoom(state.world.mapArt().routeWidth,gtaRouteBoost)),lineOpacity(if(state.offRoute || state.routing && state.navigating).45f else 1f),lineDasharray(routeDash),visibility(if(gtaGradientActive)"none" else "visible"))
+        style.getLayerAs<LineLayer>("route-line-gta-gradient")?.setProperties(lineGradient(gtaViRouteGradient(mapNight)),lineWidth(routeWidthAtZoom(state.world.mapArt().routeWidth,gtaRouteBoost)),lineOpacity(if(state.offRoute || state.routing && state.navigating).45f else 1f),visibility(if(gtaGradientActive)"visible" else "none"))
+        style.getLayerAs<LineLayer>("route-casing")?.setProperties(lineColor(state.world.routeCasingColor(mapNight)),lineWidth(routeWidthAtZoom(state.world.mapArt().routeWidth,4f+gtaRouteBoost)),lineDasharray(routeDash),lineOpacity(if(dotted)0f else 1f),visibility(if(gtaGradientActive)"none" else "visible"))
+        style.getLayerAs<LineLayer>("route-casing-gta-gradient")?.setProperties(lineGradient(gtaViRouteGradient(mapNight,true)),lineWidth(routeWidthAtZoom(state.world.mapArt().routeWidth,4f+gtaRouteBoost)),lineOpacity(if(dotted)0f else 1f),visibility(if(gtaGradientActive)"visible" else "none"))
     }
     LaunchedEffect(active,styleReady,state.routeOptions,state.driveAlternatives,state.route,state.navigating) {
         if(!active || styleReady==0) return@LaunchedEffect
@@ -567,7 +594,7 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
                     else -> m.cameraPosition.bearing
                 }
                 val camera=CameraPosition.Builder(m.cameraPosition).target(cameraTarget).bearing(cameraBearing)
-                if(followsPosition)camera.padding(drivePadding(m,currentState.navigating))
+                if(followsPosition)camera.padding(drivePadding(m,currentState.navigating,currentState.world))
                 var settling=false
                 if(followsPosition && currentState.navigating && navZoomTilt[0].isFinite() && navZoomTilt[1].isFinite()) {
                     val dt=if(navZoomTilt[2]>0.0)(now-navZoomTilt[2]).coerceIn(1.0,100.0) else 16.0
@@ -600,7 +627,7 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
     LaunchedEffect(active,styleReady,state.navigating) {
         if(!active || styleReady==0)return@LaunchedEffect
         val m=map ?: return@LaunchedEffect
-        val camera=CameraUpdateFactory.newCameraPosition(CameraPosition.Builder(m.cameraPosition).padding(drivePadding(m,state.navigating)).build())
+        val camera=CameraUpdateFactory.newCameraPosition(CameraPosition.Builder(m.cameraPosition).padding(drivePadding(m,state.navigating,state.world)).build())
         if(state.navigating)m.easeCamera(camera,600) else m.moveCamera(camera)
     }
     LaunchedEffect(active,styleReady,state.fix,displayPosition,routeBearing,state.bearing,state.headingReliable,state.headingSource,state.navigating,state.keepMapNorthUp,state.tilted,state.selected,state.progress,state.route,state.speed,state.routing,state.offRoute,scaleBarInsets,followTick) {
@@ -632,7 +659,7 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
             kotlin.math.abs(m.cameraPosition.tilt-desiredTilt)>1.0 || zoomChanged || bearingChanged)) {
             cameraMemory.fix=displayPosition;cameraMemory.zoom=desiredCameraZoom
             focusCameraHoldUntil[0]=SystemClock.elapsedRealtime()+500L
-            m.easeCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder(m.cameraPosition).padding(drivePadding(m,state.navigating)).target(displayPosition.latLng())
+            m.easeCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder(m.cameraPosition).padding(drivePadding(m,state.navigating,state.world)).target(displayPosition.latLng())
                 .zoom(desiredCameraZoom).bearing(if(state.navigating)desiredBearing else m.cameraPosition.bearing)
                 .tilt(desiredTilt).build()),500)
         }
@@ -689,7 +716,7 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
             val bearing=pose?.bearing ?: mapCameraBearing(state,m.cameraPosition.bearing.toFloat()).toDouble()
             cameraMemory.zoom=zoom
             m.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder()
-                .padding(drivePadding(m,state.navigating)).target(fix.latLng()).zoom(zoom)
+                .padding(drivePadding(m,state.navigating,state.world)).target(fix.latLng()).zoom(zoom)
                 .bearing(bearing)
                 .tilt(tilt)
                 .build()),700)
@@ -709,7 +736,7 @@ internal fun WorldMap(state: NavState, onPin: (Place)->Unit, onMapError: (String
                 val wantedTilt=mapCameraTilt(state.world,state.tilted,state.navigating,cameraTiltOverride)
                 val tilt=pose?.tilt ?: wantedTilt
                 cameraMemory.zoom=zoom
-                m.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().padding(drivePadding(m,state.navigating)).target(center.latLng()).zoom(zoom).bearing(bearing).tilt(tilt).build()),700)
+                m.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().padding(drivePadding(m,state.navigating,state.world)).target(center.latLng()).zoom(zoom).bearing(bearing).tilt(tilt).build()),700)
             }
             else m.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target((cameraCenterOverride ?: PreviewCenter).latLng()).zoom(cameraZoomOverride ?: state.world.mapArt().zoom).bearing(0.0).tilt(mapCameraTilt(state.world,state.tilted,state.navigating,cameraTiltOverride)).build()))
         }

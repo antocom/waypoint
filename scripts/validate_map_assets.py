@@ -234,7 +234,7 @@ def validate() -> None:
     expected_poi = {f"{name}{suffix}.png" for name in themes for suffix in ("", "_night")}
     expected_markers = expected_poi
     expected_styles = {f"{name}{suffix}.json" for name in themes for suffix in ("", "_night")}
-    expected_styles.update(("division_holo.json", "division_holo_night.json"))
+    expected_styles.update(("division_holo.json", "division_holo_night.json", "gta_vi.json", "gta_vi_night.json"))
 
     for name in expected_materials:
         if dimensions(material_dir / name) != (128, 128):

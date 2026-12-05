@@ -14,8 +14,16 @@ class MapCameraTiltTest {
 
     @Test fun navigationAndGlobePreviewKeepTheirRequestedAngles() {
         assertEquals(55.0,mapCameraTilt(World.SAN_ANDREAS,true,navigating=true),0.001)
+        assertEquals(60.0,mapCameraTilt(World.GTA_VI,true,navigating=true),0.001)
+        assertEquals(52.0,mapCameraTilt(World.GTA_VI,true),0.001)
         assertEquals(0.0,mapCameraTilt(World.SAN_ANDREAS,false,navigating=true),0.001)
         assertEquals(48.0,mapCameraTilt(World.SAN_ANDREAS,false,previewTilt=48.0),0.001)
+    }
+
+    @Test fun gtaViPlacesTheVehicleSlightlyLowerForMoreRoadAhead() {
+        assertEquals(0.46,driveTopPaddingFraction(World.SAN_ANDREAS),0.001)
+        assertEquals(0.50,driveTopPaddingFraction(World.GTA_VI),0.001)
+        assertTrue(driveTopPaddingFraction(World.GTA_VI)>driveTopPaddingFraction(World.SAN_ANDREAS))
     }
 
     @Test fun routeGrammarFollowsTheWorldAndTravelMode() {
