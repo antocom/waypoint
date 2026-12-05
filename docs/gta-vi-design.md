@@ -71,7 +71,7 @@ Original runtime artwork pass:
 - The GTA VI map material is now generated locally as a subtle cool-silver daytime / deep-teal nighttime grain tile; no downloaded or proprietary texture is used.
 - The player marker is an original silver directional wedge with violet detailing. Destination markers use a separate plum/pink ring treatment with day/night contrast.
 - POI icons are drawn as original silver/graphite circular glyphs with violet accents. GTA VI bypasses the shared POI atlas, so the Vice Coast icon sheet cannot leak into this world.
-- The original skyline artwork remains the picker/gallery illustration. The catalogue's old Vice Coast preview raster is still a separate outstanding asset and has not been represented as replaced.
+- The original skyline artwork is now used by both the world picker preview and the first-run artwork gallery; the GTA VI picker no longer points at the Vice Coast preview raster.
 
 These graphics are authored in the app's Android Canvas renderer, keeping them crisp at device density and avoiding extra binary asset dependencies. Visual validation on an Android device is still required.
 
