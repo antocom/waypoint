@@ -12,6 +12,7 @@ enum class World(val title: String,val subtitle: String,val descriptionRes: Int,
     HEAT("MIDNIGHT RUN","TAKE THE NIGHT SHIFT",R.string.world_heat_description,"heat",Color(0xFFFFA9E8),"#75EBF5",Color(0xFF555946),Color(0xFFD2D2B6),Color(0xFF6A6A5A)),
     RIVIA("THE CONTINENT","The Witcher 3",R.string.world_rivia_description,"rivia",Color(0xFFD6D59A),"#9F3435",Color(0xFFB6AF8D),Color(0xFFE4D6AE),Color(0xFF93886B)),
     VICE_COAST("VICE COAST","SUNSET STREETS",R.string.world_vice_coast_description,"vice_coast",Color(0xFFFFAFE1),"#F46AC0",Color(0xFF94909D),Color(0xFFF6F1DD),Color(0xFFB4B4B0)),
+    GTA_VI("GTA VI","THE STATE OF LEONIDA",R.string.world_gta_vi_description,"gta_vi",Color(0xFFB7A2D8),"#F18ACB",Color(0xFFD1D0D4),Color(0xFFC9C6D0),Color(0xFF71899F)),
     LIBERTY("LIBERTY CITY","THE CONCRETE GRID",R.string.world_liberty_description,"liberty",Color(0xFFFFD06D),"#EFA937",Color(0xFF222527),Color(0xFF92999C),Color(0xFF42484B)),
     CTOS("NUDLE MAPS","CONNECTED CITY",R.string.world_ctos_description,"ctos",Color(0xFF78C9FF),"#F28D31",Color(0xFFE5E9DD),Color(0xFFFFFFFF),Color(0xFFC8CED0)),
     HYRULE("SHEIKAH SLATE","THE EXPLORER’S MAP",R.string.world_hyrule_description,"hyrule",Color(0xFF81D9FF),"#F0CE6B",Color(0xFF4B4932),Color(0xFFA69C64),Color(0xFF5F5B3B)),
@@ -43,7 +44,7 @@ enum class World(val title: String,val subtitle: String,val descriptionRes: Int,
     NIER("MACHINE ATLAS","A WORLD TO DISCOVER",R.string.world_nier_description,"nier",Color(0xFFD3C9A4),"#A14F37",Color(0xFFCCC8B0),Color(0xFFE5E1CD),Color(0xFF9D9B88)),
 }
 
-val newWorlds = setOf(World.DIVISION, World.SEA_CHART, World.DOS_ATLAS, World.AINCRAD, World.COUNTER_STRIKE, World.DEFCON, World.FIELD_OPS, World.RETRO_QUEST, World.HOME_CONSOLE, World.STALKER, World.NIER)
+val newWorlds = setOf(World.DIVISION, World.SEA_CHART, World.DOS_ATLAS, World.AINCRAD, World.COUNTER_STRIKE, World.DEFCON, World.FIELD_OPS, World.RETRO_QUEST, World.HOME_CONSOLE, World.STALKER, World.NIER, World.GTA_VI)
 
 fun World.hasTerrain()=this in setOf(World.HEAT,World.RIVIA,World.HYRULE,World.SKYRIM,World.LANDS_BETWEEN,World.HORIZON,
     World.ASSASSIN,World.FAR_CRY,World.GHOST,World.BRIDGES,World.HORIZON_WILDS,World.HOGWARTS,World.STARFIELD,World.KINGDOM,World.JUST_CAUSE)
