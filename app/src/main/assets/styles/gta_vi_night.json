@@ -2058,435 +2058,6 @@
       }
     },
     {
-      "id": "waypoint-city-labels",
-      "type": "symbol",
-      "source": "openmaptiles",
-      "source-layer": "place",
-      "minzoom": 4,
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:en"
-          ],
-          [
-            "get",
-            "name_en"
-          ],
-          [
-            "get",
-            "name"
-          ]
-        ],
-        "text-font": [
-          "Waypoint Classic"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          8,
-          10,
-          14,
-          11.5,
-          18,
-          15
-        ],
-        "text-max-width": 8,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-placement": "point",
-        "text-letter-spacing": 0.04,
-        "text-transform": "uppercase"
-      },
-      "paint": {
-        "text-color": "#e4e7da",
-        "text-halo-color": "#0d0e16",
-        "text-halo-width": 1.2,
-        "text-halo-blur": 0.25
-      },
-      "filter": [
-        "any",
-        [
-          "==",
-          [
-            "get",
-            "class"
-          ],
-          "city"
-        ],
-        [
-          "==",
-          [
-            "get",
-            "class"
-          ],
-          "town"
-        ],
-        [
-          "==",
-          [
-            "get",
-            "class"
-          ],
-          "village"
-        ],
-        [
-          "==",
-          [
-            "get",
-            "class"
-          ],
-          "hamlet"
-        ],
-        [
-          "==",
-          [
-            "get",
-            "class"
-          ],
-          "suburb"
-        ],
-        [
-          "==",
-          [
-            "get",
-            "class"
-          ],
-          "neighbourhood"
-        ]
-      ]
-    },
-    {
-      "id": "waypoint-region-labels",
-      "type": "symbol",
-      "source": "openmaptiles",
-      "source-layer": "place",
-      "minzoom": 2,
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:en"
-          ],
-          [
-            "get",
-            "name_en"
-          ],
-          [
-            "get",
-            "name"
-          ]
-        ],
-        "text-font": [
-          "Waypoint Classic"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          8,
-          12,
-          14,
-          13.5,
-          18,
-          18
-        ],
-        "text-max-width": 8,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-placement": "point",
-        "text-letter-spacing": 0.08,
-        "text-transform": "uppercase"
-      },
-      "paint": {
-        "text-color": "#e4e7da",
-        "text-halo-color": "#0d0e16",
-        "text-halo-width": 1.2,
-        "text-halo-blur": 0.25
-      },
-      "filter": [
-        "any",
-        [
-          "==",
-          [
-            "get",
-            "class"
-          ],
-          "country"
-        ],
-        [
-          "==",
-          [
-            "get",
-            "class"
-          ],
-          "state"
-        ],
-        [
-          "==",
-          [
-            "get",
-            "class"
-          ],
-          "province"
-        ],
-        [
-          "==",
-          [
-            "get",
-            "class"
-          ],
-          "region"
-        ]
-      ]
-    },
-    {
-      "id": "waypoint-aerodrome-labels",
-      "type": "symbol",
-      "source": "openmaptiles",
-      "source-layer": "aerodrome_label",
-      "minzoom": 11.5,
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:en"
-          ],
-          [
-            "get",
-            "name_en"
-          ],
-          [
-            "get",
-            "name"
-          ]
-        ],
-        "text-font": [
-          "Waypoint Classic"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          8,
-          10,
-          14,
-          11.5,
-          18,
-          12
-        ],
-        "text-max-width": 8,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-placement": "point",
-        "text-letter-spacing": 0.04,
-        "text-transform": "uppercase"
-      },
-      "paint": {
-        "text-color": "#e4e7da",
-        "text-halo-color": "#0d0e16",
-        "text-halo-width": 1.2,
-        "text-halo-blur": 0.25
-      }
-    },
-    {
-      "id": "waypoint-road-labels",
-      "type": "symbol",
-      "source": "openmaptiles",
-      "source-layer": "transportation_name",
-      "minzoom": 13.2,
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:en"
-          ],
-          [
-            "get",
-            "name_en"
-          ],
-          [
-            "get",
-            "name"
-          ]
-        ],
-        "text-font": [
-          "Waypoint Classic"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          8,
-          10.5,
-          14,
-          12,
-          18,
-          12
-        ],
-        "text-max-width": 8,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-placement": "line",
-        "text-letter-spacing": 0.04,
-        "text-transform": "uppercase"
-      },
-      "paint": {
-        "text-color": "#e4e7da",
-        "text-halo-color": "#0d0e16",
-        "text-halo-width": 1.2,
-        "text-halo-blur": 0.25
-      }
-    },
-    {
-      "id": "waypoint-river-labels",
-      "type": "symbol",
-      "source": "openmaptiles",
-      "source-layer": "waterway",
-      "minzoom": 12.5,
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:en"
-          ],
-          [
-            "get",
-            "name_en"
-          ],
-          [
-            "get",
-            "name"
-          ]
-        ],
-        "text-font": [
-          "Waypoint Classic"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          8,
-          9,
-          14,
-          10.5,
-          18,
-          11.5
-        ],
-        "text-max-width": 8,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-placement": "line",
-        "text-letter-spacing": 0.04,
-        "text-transform": "uppercase"
-      },
-      "paint": {
-        "text-color": "#e4e7da",
-        "text-halo-color": "#0d0e16",
-        "text-halo-width": 1.2,
-        "text-halo-blur": 0.25
-      },
-      "filter": [
-        "any",
-        [
-          "==",
-          [
-            "get",
-            "class"
-          ],
-          "river"
-        ],
-        [
-          "==",
-          [
-            "get",
-            "class"
-          ],
-          "canal"
-        ]
-      ]
-    },
-    {
-      "id": "waypoint-water-labels",
-      "type": "symbol",
-      "source": "openmaptiles",
-      "source-layer": "water_name",
-      "minzoom": 11,
-      "layout": {
-        "text-field": [
-          "coalesce",
-          [
-            "get",
-            "name:en"
-          ],
-          [
-            "get",
-            "name_en"
-          ],
-          [
-            "get",
-            "name"
-          ]
-        ],
-        "text-font": [
-          "Waypoint Classic"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          8,
-          9.5,
-          14,
-          11,
-          18,
-          12.5
-        ],
-        "text-max-width": 8,
-        "text-allow-overlap": false,
-        "text-ignore-placement": false,
-        "symbol-placement": "point",
-        "text-letter-spacing": 0.04,
-        "text-transform": "uppercase"
-      },
-      "paint": {
-        "text-color": "#e4e7da",
-        "text-halo-color": "#0d0e16",
-        "text-halo-width": 1.2,
-        "text-halo-blur": 0.25
-      }
-    },
-    {
       "id": "waypoint-bridge-structure",
       "type": "line",
       "source": "openmaptiles",
@@ -2997,6 +2568,435 @@
           "bridge"
         ]
       ]
+    },
+    {
+      "id": "waypoint-city-labels",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "minzoom": 4,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Waypoint Classic"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          10,
+          14,
+          11.5,
+          18,
+          15
+        ],
+        "text-max-width": 8,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "symbol-placement": "point",
+        "text-letter-spacing": 0.04,
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#e4e7da",
+        "text-halo-color": "#0d0e16",
+        "text-halo-width": 1.2,
+        "text-halo-blur": 0.25
+      },
+      "filter": [
+        "any",
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "city"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "town"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "village"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "hamlet"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "suburb"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "neighbourhood"
+        ]
+      ]
+    },
+    {
+      "id": "waypoint-region-labels",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "place",
+      "minzoom": 2,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Waypoint Classic"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          12,
+          14,
+          13.5,
+          18,
+          18
+        ],
+        "text-max-width": 8,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "symbol-placement": "point",
+        "text-letter-spacing": 0.08,
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#e4e7da",
+        "text-halo-color": "#0d0e16",
+        "text-halo-width": 1.2,
+        "text-halo-blur": 0.25
+      },
+      "filter": [
+        "any",
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "country"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "state"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "province"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "region"
+        ]
+      ]
+    },
+    {
+      "id": "waypoint-aerodrome-labels",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "aerodrome_label",
+      "minzoom": 11.5,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Waypoint Classic"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          10,
+          14,
+          11.5,
+          18,
+          12
+        ],
+        "text-max-width": 8,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "symbol-placement": "point",
+        "text-letter-spacing": 0.04,
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#e4e7da",
+        "text-halo-color": "#0d0e16",
+        "text-halo-width": 1.2,
+        "text-halo-blur": 0.25
+      }
+    },
+    {
+      "id": "waypoint-road-labels",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "transportation_name",
+      "minzoom": 13.2,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Waypoint Classic"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          10.5,
+          14,
+          12,
+          18,
+          12
+        ],
+        "text-max-width": 8,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "symbol-placement": "line",
+        "text-letter-spacing": 0.04,
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#e4e7da",
+        "text-halo-color": "#0d0e16",
+        "text-halo-width": 1.2,
+        "text-halo-blur": 0.25
+      }
+    },
+    {
+      "id": "waypoint-river-labels",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "waterway",
+      "minzoom": 12.5,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Waypoint Classic"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          9,
+          14,
+          10.5,
+          18,
+          11.5
+        ],
+        "text-max-width": 8,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "symbol-placement": "line",
+        "text-letter-spacing": 0.04,
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#e4e7da",
+        "text-halo-color": "#0d0e16",
+        "text-halo-width": 1.2,
+        "text-halo-blur": 0.25
+      },
+      "filter": [
+        "any",
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "river"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "canal"
+        ]
+      ]
+    },
+    {
+      "id": "waypoint-water-labels",
+      "type": "symbol",
+      "source": "openmaptiles",
+      "source-layer": "water_name",
+      "minzoom": 11,
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:en"
+          ],
+          [
+            "get",
+            "name_en"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Waypoint Classic"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          9.5,
+          14,
+          11,
+          18,
+          12.5
+        ],
+        "text-max-width": 8,
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
+        "symbol-placement": "point",
+        "text-letter-spacing": 0.04,
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#e4e7da",
+        "text-halo-color": "#0d0e16",
+        "text-halo-width": 1.2,
+        "text-halo-blur": 0.25
+      }
     }
   ]
 }
