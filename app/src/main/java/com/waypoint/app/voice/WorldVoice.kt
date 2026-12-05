@@ -19,6 +19,7 @@ internal fun World.voiceStyle(): WorldVoiceStyle=when(this) {
     World.HEAT -> WorldVoiceStyle("Night run mapped. Stay smooth.","Racing line bends ahead. Settle in.","Run complete. Cool down at your stop.",.95f,1.07f,"en-GB",0)
     World.RIVIA -> WorldVoiceStyle("Path entered in the travel ledger, traveller.","Stay with the trail; your next turn is near.","The journey rests here, traveller.",.94f,.96f,"en-GB",1)
     World.VICE_COAST -> WorldVoiceStyle("Coastal route plotted. The boulevard is yours.","Waterfront turn ahead; keep cruising.","You're at the stop. Enjoy the view.",1.06f,.98f,"en-US",2)
+    World.GTA_VI -> WorldVoiceStyle("Leonida route plotted. Your drive is ready.","Next turn ahead; stay with the pink route.","Destination reached. You're right where you need to be.",1.02f,1.01f,"en-US",2)
     World.LIBERTY -> WorldVoiceStyle("City grid set. Keep the route close.","Junction ahead; follow the marked street.","Address reached. You're clear.",.98f,.99f,"en-US",0)
     World.CTOS -> WorldVoiceStyle("Network synced. Route channel is open.","Street link ahead. Follow the signal.","Destination synced. Session complete.",1.04f,.96f,"en-US",1)
     World.HYRULE -> WorldVoiceStyle("Slate charged. Your path is recorded.","Next turn marked on the slate.","The slate confirms your waypoint.",1.08f,.99f,"en-GB",2)
